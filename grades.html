@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дүнгийн удирдлага | Englishwithmichi</title>
+<script type="module" src="./supabase.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#172b4d}
+header{background:#102b50;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h2{font-size:21px}
+header a{color:white;text-decoration:none;background:#25466e;padding:10px 15px;border-radius:8px}
+main{max-width:1100px;margin:30px auto;padding:0 18px}
+h1{font-size:27px;margin-bottom:8px}
+.subtitle{color:#718096;margin-bottom:25px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:25px}
+.stat,.panel{background:white;border-radius:13px;padding:20px;box-shadow:0 3px 14px #102b5010}
+.stat p{color:#718096;font-size:14px}
+.stat h2{font-size:27px;margin-top:9px;color:#173b68}
+.panel{margin-bottom:24px}
+.panel h2{font-size:19px;margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:bold;color:#344b68}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d8e0eb;border-radius:8px;font-size:14px;background:white}
+textarea{min-height:85px;resize:vertical}
+button{border:0;border-radius:8px;padding:11px 17px;font-weight:bold;cursor:pointer}
+.primary{background:#173b68;color:white;margin-top:17px}
+.secondary{background:#e8eef6;color:#173b68}
+.danger{background:#fff0f0;color:#c0392b}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.grade-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
+.grade-card{border:1px solid #e2e8f0;border-radius:11px;padding:17px}
+.grade-card h3{font-size:16px;margin-bottom:8px}
+.muted{color:#718096;font-size:13px;line-height:1.7}
+.score{font-size:25px;font-weight:bold;color:#173b68;margin:10px 0}
+.badge{display:inline-block;background:#eaf1fb;color:#173b68;padding:5px 9px;border-radius:20px;font-size:12px}
+.message{padding:12px;border-radius:8px;margin-bottom:15px;display:none}
+.success{background:#e8f7ed;color:#176b37}
+.error{background:#fff0f0;color:#b42318}
+@media(max-width:650px){.stats{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>Englishwithmichi | Багшийн хэсэг</h2>
+<a href="teacher-dashboard.html">← Dashboard руу буцах</a>
+</header>
+
+<main>
+<h1>Дүнгийн удирдлага / Grades</h1>
+<p class="subtitle">Сурагчдын даалгавар болон шалгалтын дүнг бүртгэх, засах.</p>
+
+<div class="stats">
+<div class="stat"><p>Нийт дүн / Total Grades</p><h2 id="totalGrades">0</h2></div>
+<div class="stat"><p>Дундаж оноо / Average</p><h2 id="averageGrade">0%</h2></div>
+<div class="stat"><p>Бүртгэлтэй сурагч / Students</p><h2 id="totalStudents">0</h2></div>
+</div>
+
+<section class="panel">
+<h2 id="formTitle">Шинэ дүн бүртгэх / Add Grade</h2>
+<div id="message" class="message"></div>
+
+<form id="gradeForm">
+<div class="form-grid">
+
+<div class="field full">
+<label for="student">Сурагч / Student *</label>
+<select id="student" required>
+<option value="">Сурагч сонгох</option>
+</select>
+</div>
+
+<div class="field">
+<label for="assessmentType">Үнэлгээний төрөл / Type *</label>
+<select id="assessmentType" required>
+<option value="assignment">Даалгавар / Assignment</option>
+<option value="exam">Шалгалт / Exam</option>
+</select>
+</div>
+
+<div class="field">
+<label for="assessment">Даалгавар эсвэл шалгалт *</label>
+<select id="assessment" required>
+<option value="">Эхлээд сонголтоо хийнэ үү</option>
+</select>
+</div>
+
+<div class="field">
+<label for="score">Авсан оноо / Score *</label>
+<input id="score" type="number" min="0" step="0.01" required placeholder="Жишээ: 85">
+</div>
+
+<div class="field">
+<label for="totalPoints">Нийт оноо / Total Points *</label>
+<input id="totalPoints" type="number" min="0.01" step="0.01" value="100" required>
+</div>
+
+<div class="field full">
+<label for="comment">Багшийн тайлбар / Teacher Comment</label>
+<textarea id="comment" placeholder="Сурагчид өгөх санал, зөвлөмж..."></textarea>
+</div>
+
+</div>
+
+<div class="actions">
+<button class="primary" type="submit" id="saveBtn">Дүн хадгалах / Save Grade</button>
+<button class="secondary" type="button" id="cancelBtn" style="display:none">Болих / Cancel</button>
+</div>
+</form>
+</section>
+
+<section class="panel">
+<h2>Бүртгэгдсэн дүн / Recorded Grades</h2>
+<div class="field" style="margin-bottom:16px">
+<label for="search">Хайх / Search</label>
+<input id="search" placeholder="Сурагчийн нэрээр хайх...">
+</div>
+<div id="gradeList" class="grade-list">
+<p class="muted">Мэдээлэл ачаалж байна...</p>
+</div>
+</section>
+</main>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const $ = id => document.getElementById(id);
+
+let students = [];
+let assignments = [];
+let exams = [];
+let grades = [];
+let editingId = null;
+
+function showMessage(message,type="success"){
+ const box=$("message");
+ box.textContent=message;
+ box.className="message "+type;
+ box.style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,char=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[char]);
+}
+
+async function checkTeacher(){
+ const {data:{user},error}=await supabase.auth.getUser();
+ if(error || !user){
+  location.href="login.html";
+  return false;
+ }
+ const {data:profile,error:profileError}=await supabase
+  .from("profiles").select("role,status").eq("id",user.id).single();
+
+ if(profileError || !profile || !["teacher","admin"].includes(profile.role) || profile.status!=="active"){
+  alert("Зөвхөн идэвхтэй багш нэвтрэх боломжтой.");
+  location.href="login.html";
+  return false;
+ }
+ return true;
+}
+
+async function loadStudents(){
+ const {data,error}=await supabase
+  .from("profiles")
+  .select("id,full_name")
+  .eq("role","student")
+  .order("full_name");
+
+ if(error) throw error;
+ students=data||[];
+
+ $("student").innerHTML='<option value="">Сурагч сонгох</option>'+
+ students.map(s=>`<option value="${s.id}">${escapeHTML(s.full_name||"Нэргүй сурагч")}</option>`).join("");
+
+ $("totalStudents").textContent=students.length;
+}
+
+async function loadAssessments(){
+ const {data:assignmentData,error:assignmentError}=await supabase
+  .from("assignments").select("id,title,total_points").order("created_at",{ascending:false});
+
+ if(assignmentError) throw assignmentError;
+ assignments=assignmentData||[];
+
+ const {data:examData,error:examError}=await supabase
+  .from("exams").select("id,title,total_points").order("created_at",{ascending:false});
+
+ if(examError) throw examError;
+ exams=examData||[];
+
+ updateAssessmentOptions();
+}
+
+function updateAssessmentOptions(selectedId=""){
+ const type=$("assessmentType").value;
+ const list=type==="assignment"?assignments:exams;
+ const label=type==="assignment"?"Даалгавар":"Шалгалт";
+
+ $("assessment").innerHTML=`<option value="">${label} сонгох</option>`+
+ list.map(item=>`<option value="${item.id}" data-points="${item.total_points||100}">${escapeHTML(item.title)}</option>`).join("");
+
+ if(selectedId) $("assessment").value=selectedId;
+}
+
+$("assessmentType").addEventListener("change",()=>{
+ updateAssessmentOptions();
+});
+
+$("assessment").addEventListener("change",()=>{
+ const selected=$("assessment").selectedOptions[0];
+ if(selected && selected.dataset.points){
+  $("totalPoints").value=selected.dataset.points;
+ }
+});
+
+async function loadGrades(){
+ const {data,error}=await supabase
+  .from("grades").select("*").order("created_at",{ascending:false});
+
+ if(error) throw error;
+ grades=data||[];
+ renderGrades();
+}
+
+function renderGrades(){
+ const search=$("search").value.toLowerCase().trim();
+ const filtered=grades.filter(g=>{
+  const student=students.find(s=>s.id===g.student_id);
+  return (student?.full_name||"").toLowerCase().includes(search);
+ });
+
+ $("totalGrades").textContent=grades.length;
+
+ const average=grades.length
+  ? grades.reduce((sum,g)=>sum+(Number(g.score)/Number(g.total_points)*100),0)/grades.length
+  : 0;
+ $("averageGrade").textContent=average.toFixed(1)+"%";
+
+ if(!filtered.length){
+  $("gradeList").innerHTML='<p class="muted">Одоогоор дүн бүртгэгдээгүй байна.</p>';
+  return;
+ }
+
+ $("gradeList").innerHTML=filtered.map(g=>{
+  const student=students.find(s=>s.id===g.student_id);
+  const assignment=assignments.find(a=>a.id===g.assignment_id);
+  const exam=exams.find(e=>e.id===g.exam_id);
+  const assessment=assignment||exam;
+  const type=assignment?"Assignment":"Exam";
+  const percent=(Number(g.score)/Number(g.total_points)*100).toFixed(1);
+
+  return `
+  <article class="grade-card">
+   <span class="badge">${type}</span>
+   <h3 style="margin-top:10px">${escapeHTML(student?.full_name||"Тодорхойгүй сурагч")}</h3>
+   <p class="muted">${escapeHTML(assessment?.title||"Үнэлгээ устсан эсвэл олдсонгүй")}</p>
+   <div class="score">${g.score} / ${g.total_points}</div>
+   <p class="muted">Хувь: ${percent}%</p>
+   <p class="muted">Тайлбар: ${escapeHTML(g.teacher_comment||"Тайлбаргүй")}</p>
+   <div class="actions">
+    <button class="secondary" data-edit="${g.id}">Засах / Edit</button>
+    <button class="danger" data-delete="${g.id}">Устгах / Delete</button>
+   </div>
+  </article>`;
+ }).join("");
+}
+
+$("gradeForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+
+ const studentId=$("student").value;
+ const type=$("assessmentType").value;
+ const assessmentId=$("assessment").value;
+ const score=Number($("score").value);
+ const totalPoints=Number($("totalPoints").value);
+
+ if(!studentId || !assessmentId){
+  showMessage("Сурагч болон үнэлгээгээ сонгоно уу.","error");
+  return;
+ }
+
+ if(!Number.isFinite(score)||!Number.isFinite(totalPoints)||totalPoints<=0||score<0||score>totalPoints){
+  showMessage("Оноо 0-ээс эхэлж, нийт онооноос хэтрэхгүй байх ёстой.","error");
+  return;
+ }
+
+ const payload={
+  student_id:studentId,
+  assignment_id:type==="assignment"?assessmentId:null,
+  exam_id:type==="exam"?assessmentId:null,
+  score,
+  total_points:totalPoints,
+  teacher_comment:$("comment").value.trim()
+ };
+
+ $("saveBtn").disabled=true;
+
+ try{
+  const result=editingId
+   ? await supabase.from("grades").update(payload).eq("id",editingId)
+   : await supabase.from("grades").insert([payload]);
+
+  if(result.error) throw result.error;
+
+  showMessage(editingId?"Дүн амжилттай шинэчлэгдлээ.":"Шинэ дүн амжилттай бүртгэгдлээ.");
+  resetForm();
+  await loadGrades();
+ }catch(error){
+  showMessage("Алдаа: "+error.message,"error");
+ }finally{
+  $("saveBtn").disabled=false;
+ }
+});
+
+$("gradeList").addEventListener("click",async event=>{
+ const editId=event.target.dataset.edit;
+ const deleteId=event.target.dataset.delete;
+
+ if(editId){
+  const grade=grades.find(g=>g.id===editId);
+  if(!grade) return;
+
+  editingId=grade.id;
+  $("student").value=grade.student_id;
+
+  const type=grade.assignment_id?"assignment":"exam";
+  $("assessmentType").value=type;
+  updateAssessmentOptions(grade.assignment_id||grade.exam_id);
+
+  $("score").value=grade.score;
+  $("totalPoints").value=grade.total_points;
+  $("comment").value=grade.teacher_comment||"";
+
+  $("formTitle").textContent="Дүн засах / Edit Grade";
+  $("saveBtn").textContent="Өөрчлөлт хадгалах / Update";
+  $("cancelBtn").style.display="inline-block";
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
+
+ if(deleteId){
+  if(!confirm("Энэ дүнг устгахдаа итгэлтэй байна уу?")) return;
+
+  const {error}=await supabase.from("grades").delete().eq("id",deleteId);
+  if(error){
+   showMessage("Устгахад алдаа гарлаа: "+error.message,"error");
+   return;
+  }
+  showMessage("Дүн амжилттай устгагдлаа.");
+  await loadGrades();
+ }
+});
+
+function resetForm(){
+ editingId=null;
+ $("gradeForm").reset();
+ $("assessmentType").value="assignment";
+ updateAssessmentOptions();
+ $("formTitle").textContent="Шинэ дүн бүртгэх / Add Grade";
+ $("saveBtn").textContent="Дүн хадгалах / Save Grade";
+ $("cancelBtn").style.display="none";
+ $("totalPoints").value=100;
+}
+
+$("cancelBtn").addEventListener("click",resetForm);
+$("search").addEventListener("input",renderGrades);
+
+async function init(){
+ try{
+  const allowed=await checkTeacher();
+  if(!allowed) return;
+  await loadStudents();
+  await loadAssessments();
+  await loadGrades();
+ }catch(error){
+  showMessage("Мэдээлэл ачаалахад алдаа гарлаа: "+error.message,"error");
+ }
+}
+
+init();
+</script>
+</body>
+</html>
