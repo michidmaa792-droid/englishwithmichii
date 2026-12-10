@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ирцийн бүртгэл | Englishwithmichi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#172b4d}
+header{background:#102b50;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h2{font-size:20px}
+header a{color:white;text-decoration:none;background:#25466e;padding:10px 15px;border-radius:8px}
+main{max-width:1100px;margin:30px auto;padding:0 18px}
+h1{font-size:27px;margin-bottom:8px}
+.subtitle{color:#718096;margin-bottom:25px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:25px}
+.stat,.panel{background:white;border-radius:13px;padding:20px;box-shadow:0 3px 14px #102b5010}
+.stat p{color:#718096;font-size:13px}
+.stat h2{font-size:27px;margin-top:9px;color:#173b68}
+.panel{margin-bottom:24px}
+.panel h2{font-size:19px;margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:bold;color:#344b68}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d8e0eb;border-radius:8px;font-size:14px;background:white}
+textarea{min-height:80px;resize:vertical}
+button{border:0;border-radius:8px;padding:11px 16px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+.primary{background:#173b68;color:white;margin-top:17px}
+.secondary{background:#e8eef6;color:#173b68}
+.danger{background:#fff0f0;color:#c0392b}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.attendance-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
+.attendance-card{border:1px solid #e2e8f0;border-radius:11px;padding:17px}
+.attendance-card h3{font-size:16px;margin:10px 0 7px}
+.muted{color:#718096;font-size:13px;line-height:1.7}
+.badge{display:inline-block;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.present{background:#e6f6ec;color:#18743a}
+.absent{background:#fff0f0;color:#c0392b}
+.late{background:#fff5df;color:#9a6500}
+.excused{background:#eaf1fb;color:#28558a}
+.message{padding:12px;border-radius:8px;margin-bottom:15px;display:none;line-height:1.5}
+.success{background:#e8f7ed;color:#176b37}
+.error{background:#fff0f0;color:#b42318}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:17px}
+@media(max-width:750px){.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:550px){.form-grid,.filters{grid-template-columns:1fr}.field.full{grid-column:auto}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>Englishwithmichi | Багшийн хэсэг</h2>
+<a href="teacher-dashboard.html">← Dashboard</a>
+</header>
+
+<main>
+<h1>Ирцийн бүртгэл / Attendance</h1>
+<p class="subtitle">Сурагчдын ирцийг өдөр бүр бүртгэж, хянах.</p>
+
+<div class="stats">
+<div class="stat"><p>Нийт бүртгэл / Total</p><h2 id="totalCount">0</h2></div>
+<div class="stat"><p>Ирсэн / Present</p><h2 id="presentCount">0</h2></div>
+<div class="stat"><p>Ирээгүй / Absent</p><h2 id="absentCount">0</h2></div>
+<div class="stat"><p>Хоцорсон / Late</p><h2 id="lateCount">0</h2></div>
+</div>
+
+<section class="panel">
+<h2 id="formTitle">Шинэ ирц бүртгэх / Record Attendance</h2>
+<div id="message" class="message"></div>
+
+<form id="attendanceForm">
+<div class="form-grid">
+
+<div class="field full">
+<label for="student">Сурагч / Student *</label>
+<select id="student" required>
+<option value="">Сурагч сонгох</option>
+</select>
+</div>
+
+<div class="field">
+<label for="course">Хичээл / Course</label>
+<select id="course">
+<option value="">Хичээл сонгох</option>
+</select>
+</div>
+
+<div class="field">
+<label for="attendanceDate">Огноо / Date *</label>
+<input type="date" id="attendanceDate" required>
+</div>
+
+<div class="field full">
+<label for="status">Ирцийн төлөв / Attendance Status *</label>
+<select id="status" required>
+<option value="present">Ирсэн / Present</option>
+<option value="absent">Ирээгүй / Absent</option>
+<option value="late">Хоцорсон / Late</option>
+<option value="excused">Чөлөөтэй / Excused</option>
+</select>
+</div>
+
+<div class="field full">
+<label for="comment">Багшийн тайлбар / Teacher Comment</label>
+<textarea id="comment" placeholder="Жишээ: 10 минут хоцорсон..."></textarea>
+</div>
+
+</div>
+
+<div class="actions">
+<button type="submit" class="primary" id="saveBtn">Ирц хадгалах / Save</button>
+<button type="button" class="secondary" id="cancelBtn" style="display:none">Болих / Cancel</button>
+</div>
+</form>
+</section>
+
+<section class="panel">
+<h2>Ирцийн жагсаалт / Attendance Records</h2>
+
+<div class="filters">
+<div class="field">
+<label for="search">Сурагч хайх / Search</label>
+<input id="search" placeholder="Сурагчийн нэр...">
+</div>
+<div class="field">
+<label for="filterDate">Огноогоор шүүх / Filter by Date</label>
+<input type="date" id="filterDate">
+</div>
+</div>
+
+<div id="attendanceList" class="attendance-list">
+<p class="muted">Мэдээлэл ачаалж байна...</p>
+</div>
+</section>
+
+</main>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const $ = id => document.getElementById(id);
+
+let students=[];
+let courses=[];
+let records=[];
+let editingId=null;
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[char]);
+}
+
+function showMessage(message,type="success"){
+ const box=$("message");
+ box.textContent=message;
+ box.className="message "+type;
+ box.style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function today(){
+ const d=new Date();
+ const offset=d.getTimezoneOffset();
+ return new Date(d.getTime()-offset*60000).toISOString().slice(0,10);
+}
+
+async function checkTeacher(){
+ const {data:{user},error}=await supabase.auth.getUser();
+
+ if(error||!user){
+  location.href="login.html";
+  return false;
+ }
+
+ const {data:profile,error:profileError}=await supabase
+  .from("profiles")
+  .select("role,status")
+  .eq("id",user.id)
+  .single();
+
+ if(profileError||!profile||
+    !["teacher","admin"].includes(profile.role)||
+    profile.status!=="active"){
+  alert("Зөвхөн идэвхтэй багш нэвтрэх боломжтой.");
+  location.href="login.html";
+  return false;
+ }
+ return true;
+}
+
+async function loadStudents(){
+ const {data,error}=await supabase
+  .from("profiles")
+  .select("id,full_name")
+  .eq("role","student")
+  .order("full_name");
+
+ if(error) throw error;
+
+ students=data||[];
+
+ $("student").innerHTML='<option value="">Сурагч сонгох</option>'+
+ students.map(s=>
+  `<option value="${s.id}">${escapeHTML(s.full_name||"Нэргүй сурагч")}</option>`
+ ).join("");
+}
+
+async function loadCourses(){
+ const {data,error}=await supabase
+  .from("courses")
+  .select("id,title")
+  .order("title");
+
+ if(error) throw error;
+
+ courses=data||[];
+
+ $("course").innerHTML='<option value="">Хичээл сонгох</option>'+
+ courses.map(c=>
+  `<option value="${c.id}">${escapeHTML(c.title)}</option>`
+ ).join("");
+}
+
+async function loadRecords(){
+ const {data,error}=await supabase
+  .from("attendance")
+  .select("*")
+  .order("attendance_date",{ascending:false});
+
+ if(error) throw error;
+
+ records=data||[];
+ updateStats();
+ renderRecords();
+}
+
+function updateStats(){
+ $("totalCount").textContent=records.length;
+ $("presentCount").textContent=records.filter(r=>r.status==="present").length;
+ $("absentCount").textContent=records.filter(r=>r.status==="absent").length;
+ $("lateCount").textContent=records.filter(r=>r.status==="late").length;
+}
+
+const statusInfo={
+ present:{label:"Ирсэн / Present",class:"present"},
+ absent:{label:"Ирээгүй / Absent",class:"absent"},
+ late:{label:"Хоцорсон / Late",class:"late"},
+ excused:{label:"Чөлөөтэй / Excused",class:"excused"}
+};
+
+function renderRecords(){
+ const search=$("search").value.toLowerCase().trim();
+ const filterDate=$("filterDate").value;
+
+ const filtered=records.filter(r=>{
+  const student=students.find(s=>s.id===r.student_id);
+  const name=(student?.full_name||"").toLowerCase();
+
+  return name.includes(search)&&
+   (!filterDate||r.attendance_date===filterDate);
+ });
+
+ if(!filtered.length){
+  $("attendanceList").innerHTML=
+   '<p class="muted">Ирцийн бүртгэл олдсонгүй.</p>';
+  return;
+ }
+
+ $("attendanceList").innerHTML=filtered.map(r=>{
+  const student=students.find(s=>s.id===r.student_id);
+  const course=courses.find(c=>c.id===r.course_id);
+  const status=statusInfo[r.status]||statusInfo.present;
+
+  return `
+  <article class="attendance-card">
+   <span class="badge ${status.class}">${status.label}</span>
+   <h3>${escapeHTML(student?.full_name||"Тодорхойгүй сурагч")}</h3>
+   <p class="muted">Хичээл: ${escapeHTML(course?.title||"Хичээл сонгоогүй")}</p>
+   <p class="muted">Огноо: ${escapeHTML(r.attendance_date)}</p>
+   <p class="muted">Тайлбар: ${escapeHTML(r.teacher_comment||"Тайлбаргүй")}</p>
+   <div class="actions">
+    <button class="secondary" data-edit="${r.id}">Засах / Edit</button>
+    <button class="danger" data-delete="${r.id}">Устгах / Delete</button>
+   </div>
+  </article>`;
+ }).join("");
+}
+
+$("attendanceForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+
+ const studentId=$("student").value;
+ const date=$("attendanceDate").value;
+ const status=$("status").value;
+ const courseId=$("course").value||null;
+
+ if(!studentId||!date||!status){
+  showMessage("Шаардлагатай мэдээллээ бүрэн оруулна уу.","error");
+  return;
+ }
+
+ const payload={
+  student_id:studentId,
+  course_id:courseId,
+  attendance_date:date,
+  status,
+  teacher_comment:$("comment").value.trim()
+ };
+
+ $("saveBtn").disabled=true;
+
+ try{
+  let result;
+
+  if(editingId){
+   result=await supabase.from("attendance")
+    .update(payload).eq("id",editingId);
+  }else{
+   result=await supabase.from("attendance").insert([payload]);
+  }
+
+  if(result.error) throw result.error;
+
+  showMessage(editingId?
+   "Ирц амжилттай шинэчлэгдлээ.":
+   "Ирц амжилттай бүртгэгдлээ."
+  );
+
+  resetForm();
+  await loadRecords();
+
+ }catch(error){
+  if(error.code==="23505"){
+   showMessage("Энэ сурагчийн тухайн өдрийн хичээлийн ирц аль хэдийн бүртгэгдсэн байна.","error");
+  }else{
+   showMessage("Алдаа: "+error.message,"error");
+  }
+ }finally{
+  $("saveBtn").disabled=false;
+ }
+});
+
+$("attendanceList").addEventListener("click",async event=>{
+ const editId=event.target.dataset.edit;
+ const deleteId=event.target.dataset.delete;
+
+ if(editId){
+  const record=records.find(r=>r.id===editId);
+  if(!record)return;
+
+  editingId=record.id;
+  $("student").value=record.student_id;
+  $("course").value=record.course_id||"";
+  $("attendanceDate").value=record.attendance_date;
+  $("status").value=record.status;
+  $("comment").value=record.teacher_comment||"";
+
+  $("formTitle").textContent="Ирц засах / Edit Attendance";
+  $("saveBtn").textContent="Өөрчлөлт хадгалах / Update";
+  $("cancelBtn").style.display="inline-block";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
+
+ if(deleteId){
+  if(!confirm("Энэ ирцийн бүртгэлийг устгах уу?"))return;
+
+  const {error}=await supabase
+   .from("attendance")
+   .delete()
+   .eq("id",deleteId);
+
+  if(error){
+   showMessage("Устгахад алдаа гарлаа: "+error.message,"error");
+   return;
+  }
+
+  showMessage("Ирцийн бүртгэл устгагдлаа.");
+  await loadRecords();
+ }
+});
+
+function resetForm(){
+ editingId=null;
+ $("attendanceForm").reset();
+ $("attendanceDate").value=today();
+ $("status").value="present";
+ $("formTitle").textContent="Шинэ ирц бүртгэх / Record Attendance";
+ $("saveBtn").textContent="Ирц хадгалах / Save";
+ $("cancelBtn").style.display="none";
+}
+
+$("cancelBtn").addEventListener("click",resetForm);
+$("search").addEventListener("input",renderRecords);
+$("filterDate").addEventListener("change",renderRecords);
+
+async function init(){
+ try{
+  const allowed=await checkTeacher();
+  if(!allowed)return;
+
+  $("attendanceDate").value=today();
+
+  await loadStudents();
+  await loadCourses();
+  await loadRecords();
+
+ }catch(error){
+  showMessage("Мэдээлэл ачаалахад алдаа гарлаа: "+error.message,"error");
+ }
+}
+
+init();
+</script>
+</body>
+</html>
