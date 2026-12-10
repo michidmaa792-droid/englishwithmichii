@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="mn">
 <head>
@@ -53,10 +54,19 @@ td{color:#33445c}
 .status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;background:#eaf1fb;color:#28558a}
 .notice{background:#eaf1fb;border-radius:10px;padding:16px;color:#25466e;font-size:12px;line-height:1.7}
 .feedback-form{display:grid;gap:12px}
-.feedback-form input,.feedback-form textarea,.feedback-form select{width:100%;padding:12px;border:1px solid #dce4ee;border-radius:8px;font:inherit;font-size:13px;background:white}
+.feedback-form input,.feedback-form textarea,.feedback-form select,
+.profile-form input,.profile-form select{
+width:100%;padding:12px;border:1px solid #dce4ee;border-radius:8px;
+font:inherit;font-size:13px;background:white;color:#172b4d
+}
 .feedback-form textarea{min-height:100px;resize:vertical}
+.profile-form{display:grid;gap:16px;max-width:600px}
+.form-group{display:grid;gap:8px}
+.form-group label{font-size:13px;font-weight:bold;color:#33445c}
+.form-help{font-size:11px;color:#8492a6;line-height:1.5}
 .primary-btn{background:#173b68;color:white;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;font-size:13px}
 .primary-btn:hover{background:#254f7d}
+.primary-btn:disabled{opacity:.6;cursor:not-allowed}
 .message{display:none;padding:12px;border-radius:8px;font-size:12px;margin-bottom:15px}
 .success{background:#e5f6ec;color:#18743a}
 .error{background:#fff0f0;color:#b42318}
@@ -105,6 +115,9 @@ Englishwithmichi
 <a href="#grades">★ My Grades / Миний дүн</a>
 <a href="#attendance">◷ Attendance / Ирц</a>
 
+<div class="nav-title">ХУВИЙН МЭДЭЭЛЭЛ / PROFILE</div>
+<a href="#myProfile">♙ My Profile / Миний профайл</a>
+
 <div class="nav-title">ХАРИЛЦАА / SUPPORT</div>
 <a href="#feedback">✉ Feedback / Санал хүсэлт</a>
 </nav>
@@ -138,6 +151,7 @@ Englishwithmichi
 <div>
 <h1>Сайн байна уу, <span id="welcomeName">Сурагч</span>! 👋</h1>
 <p>Өнөөдрийн хичээлдээ амжилттай суралцаарай.</p>
+<p id="welcomeLevel" style="margin-top:6px;font-weight:bold;color:#28558a"></p>
 </div>
 <div class="date" id="currentDate"></div>
 </div>
@@ -149,21 +163,18 @@ Englishwithmichi
 <h2 id="courseCount">0</h2>
 <small>Нийт хичээл</small>
 </div>
-
 <div class="stat">
 <span class="stat-icon">📝</span>
 <div class="stat-label">Даалгавар / Assignments</div>
 <h2 id="assignmentCount">0</h2>
 <small>Нийт даалгавар</small>
 </div>
-
 <div class="stat">
 <span class="stat-icon">⭐</span>
 <div class="stat-label">Дундаж дүн / Average</div>
 <h2 id="averageGrade">0%</h2>
 <small>Бүртгэгдсэн дүнгийн дундаж</small>
 </div>
-
 <div class="stat">
 <span class="stat-icon">◷</span>
 <div class="stat-label">Ирц / Attendance</div>
@@ -178,14 +189,52 @@ Englishwithmichi
 </div>
 </section>
 
+<!-- MY PROFILE -->
+<section class="panel" id="myProfile">
+<div class="panel-head">
+<h3>♙ Миний профайл / My Profile</h3>
+<small>Хувийн мэдээллээ шинэчлэх</small>
+</div>
+
+<div id="profileMessage" class="message"></div>
+
+<form class="profile-form" id="profileForm">
+<div class="form-group">
+<label for="profileName">Бүтэн нэр / Full Name</label>
+<input
+id="profileName"
+type="text"
+placeholder="Нэрээ оруулна уу / Enter your name"
+required
+maxlength="100"
+>
+<span class="form-help">Таны нэр Dashboard дээр харагдана.</span>
+</div>
+
+<div class="form-group">
+<label for="profileLevel">Англи хэлний түвшин / English Level</label>
+<select id="profileLevel" required>
+<option value="A1">A1 – Beginner</option>
+<option value="A2">A2 – Elementary</option>
+<option value="B1">B1 – Intermediate</option>
+<option value="B2">B2 – Upper Intermediate</option>
+<option value="C1">C1 – Advanced</option>
+</select>
+<span class="form-help">Өөрийн одоогийн англи хэлний түвшинг сонгоно уу.</span>
+</div>
+
+<button class="primary-btn" type="submit" id="saveProfileBtn">
+Өөрчлөлт хадгалах / Save Changes
+</button>
+</form>
+</section>
+
 <section class="panel" id="courses">
 <div class="panel-head">
 <h3>📚 Миний хичээлүүд / My Courses</h3>
 <small id="courseTotal">0 хичээл</small>
 </div>
-<div class="cards" id="courseList">
-<p class="empty">Ачаалж байна...</p>
-</div>
+<div class="cards" id="courseList"><p class="empty">Ачаалж байна...</p></div>
 </section>
 
 <section class="panel" id="materials">
@@ -193,9 +242,7 @@ Englishwithmichi
 <h3>📖 Сургалтын материал / Learning Materials</h3>
 <small id="materialTotal">0 материал</small>
 </div>
-<div class="cards" id="materialList">
-<p class="empty">Ачаалж байна...</p>
-</div>
+<div class="cards" id="materialList"><p class="empty">Ачаалж байна...</p></div>
 </section>
 
 <section class="panel" id="assignments">
@@ -205,17 +252,13 @@ Englishwithmichi
 </div>
 <div class="table-wrap">
 <table>
-<thead>
-<tr>
+<thead><tr>
 <th>Даалгавар / Title</th>
 <th>Түвшин / Level</th>
 <th>Дуусах хугацаа / Due date</th>
 <th>Оноо / Points</th>
-</tr>
-</thead>
-<tbody id="assignmentList">
-<tr><td colspan="4">Ачаалж байна...</td></tr>
-</tbody>
+</tr></thead>
+<tbody id="assignmentList"><tr><td colspan="4">Ачаалж байна...</td></tr></tbody>
 </table>
 </div>
 </section>
@@ -225,9 +268,7 @@ Englishwithmichi
 <h3>📝 Шалгалт / Exams</h3>
 <small id="examTotal">0 шалгалт</small>
 </div>
-<div class="cards" id="examList">
-<p class="empty">Ачаалж байна...</p>
-</div>
+<div class="cards" id="examList"><p class="empty">Ачаалж байна...</p></div>
 </section>
 
 <section class="panel" id="grades">
@@ -237,18 +278,14 @@ Englishwithmichi
 </div>
 <div class="table-wrap">
 <table>
-<thead>
-<tr>
+<thead><tr>
 <th>Төрөл / Type</th>
 <th>Авсан оноо / Score</th>
 <th>Нийт оноо / Total</th>
 <th>Хувь / Percentage</th>
 <th>Багшийн тайлбар / Comment</th>
-</tr>
-</thead>
-<tbody id="gradeList">
-<tr><td colspan="5">Ачаалж байна...</td></tr>
-</tbody>
+</tr></thead>
+<tbody id="gradeList"><tr><td colspan="5">Ачаалж байна...</td></tr></tbody>
 </table>
 </div>
 </section>
@@ -260,16 +297,12 @@ Englishwithmichi
 </div>
 <div class="table-wrap">
 <table>
-<thead>
-<tr>
+<thead><tr>
 <th>Огноо / Date</th>
 <th>Төлөв / Status</th>
 <th>Багшийн тайлбар / Comment</th>
-</tr>
-</thead>
-<tbody id="attendanceList">
-<tr><td colspan="3">Ачаалж байна...</td></tr>
-</tbody>
+</tr></thead>
+<tbody id="attendanceList"><tr><td colspan="3">Ачаалж байна...</td></tr></tbody>
 </table>
 </div>
 </section>
@@ -283,7 +316,6 @@ Englishwithmichi
 
 <form class="feedback-form" id="feedbackForm">
 <input id="feedbackSubject" type="text" placeholder="Гарчиг / Subject" required maxlength="150">
-
 <select id="feedbackRating" required>
 <option value="">Үнэлгээ сонгох / Select rating</option>
 <option value="5">★★★★★ - Маш сайн / Excellent</option>
@@ -292,17 +324,13 @@ Englishwithmichi
 <option value="2">★★ - Муу / Poor</option>
 <option value="1">★ - Маш муу / Very poor</option>
 </select>
-
 <textarea id="feedbackText" placeholder="Санал хүсэлтээ бичнэ үү / Write your feedback..." required maxlength="3000"></textarea>
-
 <button class="primary-btn" type="submit" id="feedbackSubmit">Илгээх / Submit Feedback</button>
 </form>
 
 <div style="margin-top:22px">
 <h3 style="font-size:14px;margin-bottom:12px">Миний илгээсэн санал хүсэлт / My Feedback History</h3>
-<div id="feedbackHistory">
-<p class="empty">Ачаалж байна...</p>
-</div>
+<div id="feedbackHistory"><p class="empty">Ачаалж байна...</p></div>
 </div>
 </section>
 
@@ -316,8 +344,8 @@ Englishwithmichi
 import { supabase } from "./supabase.js";
 
 const $ = id => document.getElementById(id);
-
 let currentUser = null;
+let currentProfile = null;
 
 function escapeHTML(value){
  return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -357,6 +385,20 @@ async function getRows(table,columns="*"){
  return data||[];
 }
 
+function updateProfileDisplay(profile,user){
+ const name=profile.full_name||"Сурагч";
+ const level=profile.english_level||"A1";
+
+ setText("studentName",name);
+ setText("welcomeName",name);
+ setText("studentEmail",user.email||"");
+ setText("avatar",name.trim().split(/\s+/).map(p=>p[0]).join("").slice(0,2).toUpperCase());
+ setText("welcomeLevel","Таны англи хэлний түвшин / Your level: "+level);
+
+ $("profileName").value=name;
+ $("profileLevel").value=level;
+}
+
 async function checkStudent(){
  const {data:{user},error}=await supabase.auth.getUser();
 
@@ -367,14 +409,12 @@ async function checkStudent(){
 
  const {data:profile,error:profileError}=await supabase
   .from("profiles")
-  .select("id,full_name,role,status")
+  .select("id,full_name,role,status,english_level")
   .eq("id",user.id)
   .single();
 
  if(profileError||!profile){
-  await supabase.auth.signOut();
-  location.href="login.html";
-  return null;
+  throw new Error("Профайлын мэдээлэл олдсонгүй: "+(profileError?.message||""));
  }
 
  if(profile.role!=="student"){
@@ -392,6 +432,52 @@ async function checkStudent(){
 
  return {user,profile};
 }
+
+/* PROFILE SAVE */
+$("profileForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+
+ if(!currentUser)return;
+
+ const fullName=$("profileName").value.trim();
+ const englishLevel=$("profileLevel").value;
+ const button=$("saveProfileBtn");
+
+ if(fullName.length<2){
+  showMessage("profileMessage","Нэрээ зөв оруулна уу.","error");
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="Хадгалж байна... / Saving...";
+ hideMessage("profileMessage");
+
+ try{
+  const {data,error}=await supabase
+   .from("profiles")
+   .update({
+    full_name:fullName,
+    english_level:englishLevel
+   })
+   .eq("id",currentUser.id)
+   .select("id,full_name,english_level,role,status")
+   .single();
+
+  if(error)throw error;
+  if(!data)throw new Error("Мэдээлэл хадгалагдсангүй.");
+
+  currentProfile=data;
+  updateProfileDisplay(currentProfile,currentUser);
+
+  showMessage("profileMessage","Таны нэр болон англи хэлний түвшин амжилттай хадгалагдлаа!","success");
+
+ }catch(error){
+  showMessage("profileMessage","Алдаа: "+error.message,"error");
+ }finally{
+  button.disabled=false;
+  button.textContent="Өөрчлөлт хадгалах / Save Changes";
+ }
+});
 
 function renderCourses(rows){
  setText("courseCount",rows.length);
@@ -514,12 +600,7 @@ function renderFeedback(rows){
 }
 
 async function loadDashboard(user,profile){
- const name=profile.full_name||"Сурагч";
- setText("studentName",name);
- setText("welcomeName",name);
- setText("studentEmail",user.email||"");
-
- setText("avatar",name.trim().split(/\s+/).map(p=>p[0]).join("").slice(0,2).toUpperCase());
+ updateProfileDisplay(profile,user);
 
  const [
   courses,materials,assignments,exams,grades,attendance,feedback
@@ -615,6 +696,8 @@ async function init(){
   if(!result)return;
 
   currentUser=result.user;
+  currentProfile=result.profile;
+
   await loadDashboard(result.user,result.profile);
 
  }catch(error){
