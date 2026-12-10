@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | Englishwithmichi</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f3f6fb;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      margin: 0;
+    }
+
+    .login-container {
+      background: white;
+      width: 100%;
+      max-width: 440px;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 8px 35px rgba(10, 35, 70, 0.09);
+    }
+
+    h1 {
+      color: #102b50;
+      margin-bottom: 8px;
+      font-size: 28px;
+    }
+
+    .subtitle {
+      color: #718096;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      color: #263b55;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #dce3ed;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #102b50;
+    }
+
+    .forgot {
+      display: block;
+      text-align: right;
+      margin-top: 10px;
+      color: #315b8c;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      background: #102b50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .login-btn:hover {
+      background: #1c416e;
+    }
+
+    #message {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+
+    .register-link {
+      text-align: center;
+      margin-top: 25px;
+      color: #718096;
+    }
+
+    .register-link a {
+      color: #102b50;
+      font-weight: bold;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-container">
+
+    <h1>Welcome Back</h1>
+    <p class="subtitle">
+      Sign in to continue your English learning journey.
+    </p>
+
+    <form id="loginForm">
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter your email"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter your password"
+          required
+        >
+
+        <a href="#" id="forgotPassword" class="forgot">
+          Forgot password?
+        </a>
+      </div>
+
+      <button type="submit" class="login-btn">
+        Sign In
+      </button>
+
+      <p id="message"></p>
+
+    </form>
+
+    <p class="register-link">
+      Don't have an account?
+      <a href="register.html">Create account</a>
+    </p>
+
+  </div>
+
+  <script type="module">
+    import { supabase } from "./supabase.js";
+
+    const form = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      message.textContent = "Signing in...";
+
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        message.textContent = error.message;
+        return;
+      }
+
+      const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select("role, status")
+        .eq("id", data.user.id)
+        .single();
+
+      if (profileError) {
+        message.textContent = "Could not load your profile.";
+        return;
+      }
+
+      if (profile.status !== "active") {
+        await supabase.auth.signOut();
+        message.textContent = "Your account is awaiting approval.";
+        return;
+      }
+
+      if (profile.role === "teacher" || profile.role === "admin") {
+        window.location.href = "teacher-dashboard.html";
+      } else {
+        window.location.href = "student-dashboard.html";
+      }
+    });
+
+    document.getElementById("forgotPassword")
+      .addEventListener("click", async (event) => {
+        event.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+
+        if (!email) {
+          message.textContent = "Please enter your email first.";
+          return;
+        }
+
+        const { error } = await supabase.auth.resetPasswordForEmail(email);
+
+        message.textContent = error
+          ? error.message
+          : "Password reset instructions have been sent to your email.";
+      });
+  </script>
+
+</body>
+</html>
