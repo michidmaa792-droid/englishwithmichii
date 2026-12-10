@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courses | Englishwithmichi</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #172b4d;
+}
+
+header {
+  background: #102b50;
+  color: white;
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+header h2 {
+  font-size: 21px;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  background: #294d78;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+
+.container {
+  max-width: 1150px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.heading {
+  margin-bottom: 25px;
+}
+
+.heading h1 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.heading p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.stat, .panel {
+  background: white;
+  padding: 22px;
+  border-radius: 13px;
+  box-shadow: 0 3px 15px rgba(0,0,0,.04);
+}
+
+.stat p {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+
+.stat h2 {
+  font-size: 27px;
+  color: #16385f;
+}
+
+.panel {
+  margin-bottom: 25px;
+}
+
+.panel h2 {
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d8e0eb;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background: white;
+}
+
+textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 17px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.primary {
+  background: #173e69;
+  color: white;
+}
+
+.secondary {
+  background: #e8eef6;
+  color: #173e69;
+}
+
+.danger {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 17px;
+}
+
+.course-card {
+  background: white;
+  padding: 21px;
+  border-radius: 12px;
+  border: 1px solid #e5eaf1;
+}
+
+.level {
+  display: inline-block;
+  padding: 6px 11px;
+  background: #e7eef8;
+  color: #173e69;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.course-card h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.course-card p {
+  color: #64748b;
+  line-height: 1.6;
+  font-size: 14px;
+  margin-bottom: 13px;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.course-card .actions {
+  margin-top: 12px;
+}
+
+#message {
+  margin: 15px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+@media(max-width:650px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .heading h1 {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Englishwithmichi</h2>
+  <a href="teacher-dashboard.html">← Dashboard / Самбар</a>
+</header>
+
+<main class="container">
+
+  <div class="heading">
+    <h1>Сургалтууд / Courses</h1>
+    <p>Англи хэлний сургалтуудаа үүсгэж, засварлаж, удирдаарай.</p>
+  </div>
+
+  <section class="stats">
+    <div class="stat">
+      <p>Нийт сургалт / Total Courses</p>
+      <h2 id="totalCourses">0</h2>
+    </div>
+
+    <div class="stat">
+      <p>Нийтлэгдсэн / Published</p>
+      <h2 id="publishedCourses">0</h2>
+    </div>
+
+    <div class="stat">
+      <p>Ноорог / Drafts</p>
+      <h2 id="draftCourses">0</h2>
+    </div>
+  </section>
+
+  <section class="panel" id="formPanel">
+    <h2 id="formTitle">Шинэ сургалт нэмэх / Add New Course</h2>
+
+    <form id="courseForm">
+      <div class="form-grid">
+
+        <div class="field full">
+          <label>Сургалтын нэр / Course Title</label>
+          <input id="title" type="text"
+            placeholder="Example: English Grammar A1"
+            required>
+        </div>
+
+        <div class="field full">
+          <label>Тайлбар / Description</label>
+          <textarea id="description"
+            placeholder="Write course description..."></textarea>
+        </div>
+
+        <div class="field">
+          <label>Түвшин / Level</label>
+          <select id="level" required>
+            <option value="">Select level</option>
+            <option value="A1">A1 - Beginner</option>
+            <option value="A2">A2 - Elementary</option>
+            <option value="B1">B1 - Intermediate</option>
+            <option value="B2">B2 - Upper Intermediate</option>
+            <option value="C1">C1 - Advanced</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Төлөв / Status</label>
+          <select id="status">
+            <option value="draft">Draft / Ноорог</option>
+            <option value="published">Published / Нийтлэх</option>
+            <option value="archived">Archived / Архивлах</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="actions">
+        <button class="primary" type="submit" id="saveButton">
+          Save Course / Хадгалах
+        </button>
+
+        <button class="secondary hidden" type="button" id="cancelButton">
+          Cancel / Болих
+        </button>
+      </div>
+    </form>
+
+    <p id="message"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Сургалтын жагсаалт / Course List</h2>
+    <div id="courseList" class="course-grid">
+      Loading courses...
+    </div>
+  </section>
+
+</main>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const form = document.getElementById("courseForm");
+const message = document.getElementById("message");
+const courseList = document.getElementById("courseList");
+
+let editingId = null;
+let currentCourses = [];
+
+function showMessage(text, color = "#173e69") {
+  message.textContent = text;
+  message.style.color = color;
+}
+
+function escapeHTML(value = "") {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+async function checkTeacher() {
+  const { data: { user }, error } = await supabase.auth.getUser();
+
+  if (error || !user) {
+    window.location.href = "login.html";
+    return false;
+  }
+
+  const { data: profile, error: profileError } = await supabase
+    .from("profiles")
+    .select("role,status")
+    .eq("id", user.id)
+    .single();
+
+  if (
+    profileError ||
+    !profile ||
+    !["teacher", "admin"].includes(profile.role) ||
+    profile.status !== "active"
+  ) {
+    showMessage("Access denied / Нэвтрэх эрхгүй.", "#b91c1c");
+    return false;
+  }
+
+  return true;
+}
+
+async function loadCourses() {
+  courseList.textContent = "Loading...";
+
+  const { data, error } = await supabase
+    .from("courses")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    courseList.textContent = "Error: " + error.message;
+    return;
+  }
+
+  currentCourses = data || [];
+
+  document.getElementById("totalCourses").textContent =
+    currentCourses.length;
+
+  document.getElementById("publishedCourses").textContent =
+    currentCourses.filter(c => c.status === "published").length;
+
+  document.getElementById("draftCourses").textContent =
+    currentCourses.filter(c => c.status === "draft").length;
+
+  renderCourses();
+}
+
+function renderCourses() {
+  if (!currentCourses.length) {
+    courseList.textContent =
+      "Одоогоор сургалт байхгүй байна. / No courses yet.";
+    return;
+  }
+
+  courseList.innerHTML = currentCourses.map(course => {
+    const statusLabels = {
+      draft: "Draft / Ноорог",
+      published: "Published / Нийтлэгдсэн",
+      archived: "Archived / Архив"
+    };
+
+    return `
+      <article class="course-card">
+        <span class="level">${escapeHTML(course.level)}</span>
+        <h3>${escapeHTML(course.title)}</h3>
+        <p>${escapeHTML(course.description || "No description")}</p>
+        <div class="status">${statusLabels[course.status] || escapeHTML(course.status)}</div>
+
+        <div class="actions">
+          <button class="secondary"
+            data-edit="${escapeHTML(course.id)}">
+            Edit / Засах
+          </button>
+
+          <button class="danger"
+            data-delete="${escapeHTML(course.id)}">
+            Delete / Устгах
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) {
+    showMessage("Please log in again.", "#b91c1c");
+    return;
+  }
+
+  const courseData = {
+    title: document.getElementById("title").value.trim(),
+    description: document.getElementById("description").value.trim(),
+    level: document.getElementById("level").value,
+    status: document.getElementById("status").value
+  };
+
+  if (!courseData.title || !courseData.level) {
+    showMessage("Please complete required fields.", "#b91c1c");
+    return;
+  }
+
+  document.getElementById("saveButton").disabled = true;
+  showMessage("Saving course...");
+
+  let result;
+
+  if (editingId) {
+    result = await supabase
+      .from("courses")
+      .update(courseData)
+      .eq("id", editingId);
+  } else {
+    result = await supabase
+      .from("courses")
+      .insert({
+        ...courseData,
+        created_by: user.id
+      });
+  }
+
+  document.getElementById("saveButton").disabled = false;
+
+  if (result.error) {
+    showMessage(result.error.message, "#b91c1c");
+    return;
+  }
+
+  showMessage("Course saved successfully! / Амжилттай хадгаллаа.", "#15803d");
+
+  resetForm();
+  await loadCourses();
+});
+
+function resetForm() {
+  form.reset();
+  editingId = null;
+
+  document.getElementById("formTitle").textContent =
+    "Шинэ сургалт нэмэх / Add New Course";
+
+  document.getElementById("saveButton").textContent =
+    "Save Course / Хадгалах";
+
+  document.getElementById("cancelButton").classList.add("hidden");
+}
+
+document.getElementById("cancelButton").addEventListener("click", resetForm);
+
+courseList.addEventListener("click", async (event) => {
+  const editButton = event.target.closest("[data-edit]");
+  const deleteButton = event.target.closest("[data-delete]");
+
+  if (editButton) {
+    const course = currentCourses.find(
+      c => c.id === editButton.dataset.edit
+    );
+
+    if (!course) return;
+
+    editingId = course.id;
+
+    document.getElementById("title").value = course.title;
+    document.getElementById("description").value = course.description || "";
+    document.getElementById("level").value = course.level;
+    document.getElementById("status").value = course.status;
+
+    document.getElementById("formTitle").textContent =
+      "Сургалт засах / Edit Course";
+
+    document.getElementById("saveButton").textContent =
+      "Update Course / Шинэчлэх";
+
+    document.getElementById("cancelButton").classList.remove("hidden");
+
+    document.getElementById("formPanel").scrollIntoView({
+      behavior: "smooth"
+    });
+  }
+
+  if (deleteButton) {
+    const id = deleteButton.dataset.delete;
+
+    if (!confirm("Are you sure you want to delete this course?")) {
+      return;
+    }
+
+    const { error } = await supabase
+      .from("courses")
+      .delete()
+      .eq("id", id);
+
+    if (error) {
+      showMessage(error.message, "#b91c1c");
+      return;
+    }
+
+    showMessage("Course deleted successfully.", "#15803d");
+    await loadCourses();
+  }
+});
+
+async function initialize() {
+  const allowed = await checkTeacher();
+
+  if (allowed) {
+    await loadCourses();
+  }
+}
+
+initialize();
+</script>
+
+</body>
+</html>
