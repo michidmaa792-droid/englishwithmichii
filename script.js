@@ -1,4 +1,3 @@
-
 // Englishwithmichi - Main JavaScript
 
 document.addEventListener("DOMContentLoaded", () => {
