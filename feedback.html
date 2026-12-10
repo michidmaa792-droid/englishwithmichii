@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Санал хүсэлт | Englishwithmichi</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#172b4d}
+header{background:#102b50;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h2{font-size:20px}
+header a{color:white;text-decoration:none;background:#25466e;padding:10px 15px;border-radius:8px}
+main{max-width:1100px;margin:30px auto;padding:0 18px}
+h1{font-size:27px;margin-bottom:8px}
+.subtitle{color:#718096;margin-bottom:25px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:25px}
+.stat,.panel{background:white;border-radius:13px;padding:20px;box-shadow:0 3px 14px #102b5010}
+.stat p{color:#718096;font-size:13px}
+.stat h2{font-size:27px;margin-top:9px;color:#173b68}
+.panel{margin-bottom:24px}
+.panel h2{font-size:19px;margin-bottom:18px}
+.feedback-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.feedback-card{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:18px}
+.feedback-card h3{font-size:17px;margin:12px 0 8px}
+.muted{color:#718096;font-size:13px;line-height:1.7}
+.subject{font-weight:bold;color:#173b68;margin:12px 0 7px}
+.message-text{line-height:1.7;overflow-wrap:anywhere;margin-bottom:12px}
+.badge{display:inline-block;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.new{background:#fff0e3;color:#a65312}
+.read{background:#eaf1fb;color:#28558a}
+.replied{background:#e6f6ec;color:#18743a}
+.rating{color:#e5a000;letter-spacing:2px;margin:8px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{border:0;border-radius:8px;padding:10px 14px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+.primary{background:#173b68;color:white}
+.secondary{background:#e8eef6;color:#173b68}
+.danger{background:#fff0f0;color:#c0392b}
+.reply-box{margin-top:15px;border-top:1px solid #e2e8f0;padding-top:15px}
+textarea{width:100%;min-height:85px;padding:12px;border:1px solid #d8e0eb;border-radius:8px;font-size:14px;resize:vertical;margin:8px 0}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+input,select{width:100%;padding:12px;border:1px solid #d8e0eb;border-radius:8px;font-size:14px;background:white}
+.field{display:flex;flex-direction:column;gap:7px}
+label{font-size:13px;font-weight:bold;color:#344b68}
+.message{padding:12px;border-radius:8px;margin-bottom:15px;display:none}
+.success{background:#e8f7ed;color:#176b37}
+.error{background:#fff0f0;color:#b42318}
+.empty{color:#718096;padding:20px;text-align:center}
+@media(max-width:750px){.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.filters{grid-template-columns:1fr}.feedback-list{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Englishwithmichi | Багшийн хэсэг</h2>
+<a href="teacher-dashboard.html">← Dashboard</a>
+</header>
+
+<main>
+<h1>Санал хүсэлт / Feedback</h1>
+<p class="subtitle">Сурагчдын санал хүсэлт, үнэлгээг хянаж, хариу илгээх.</p>
+
+<div class="stats">
+<div class="stat">
+<p>Нийт санал / Total</p>
+<h2 id="totalCount">0</h2>
+</div>
+<div class="stat">
+<p>Шинэ / New</p>
+<h2 id="newCount">0</h2>
+</div>
+<div class="stat">
+<p>Уншсан / Read</p>
+<h2 id="readCount">0</h2>
+</div>
+<div class="stat">
+<p>Хариулсан / Replied</p>
+<h2 id="repliedCount">0</h2>
+</div>
+</div>
+
+<section class="panel">
+<h2>Сурагчдын санал хүсэлт / Student Feedback</h2>
+
+<div id="message" class="message"></div>
+
+<div class="filters">
+<div class="field">
+<label for="search">Хайх / Search</label>
+<input id="search" placeholder="Сурагч эсвэл сэдвээр хайх...">
+</div>
+
+<div class="field">
+<label for="filterStatus">Төлөв / Status</label>
+<select id="filterStatus">
+<option value="">Бүх санал</option>
+<option value="new">Шинэ / New</option>
+<option value="read">Уншсан / Read</option>
+<option value="replied">Хариулсан / Replied</option>
+</select>
+</div>
+</div>
+
+<div id="feedbackList" class="feedback-list">
+<p class="empty">Мэдээлэл ачаалж байна...</p>
+</div>
+</section>
+</main>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const $=id=>document.getElementById(id);
+
+let feedbacks=[];
+let students=[];
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[char]);
+}
+
+function showMessage(message,type="success"){
+ const box=$("message");
+ box.textContent=message;
+ box.className="message "+type;
+ box.style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function checkTeacher(){
+ const {data:{user},error}=await supabase.auth.getUser();
+
+ if(error||!user){
+  location.href="login.html";
+  return false;
+ }
+
+ const {data:profile,error:profileError}=await supabase
+  .from("profiles")
+  .select("role,status")
+  .eq("id",user.id)
+  .single();
+
+ if(profileError||!profile||
+    !["teacher","admin"].includes(profile.role)||
+    profile.status!=="active"){
+  alert("Зөвхөн идэвхтэй багш нэвтрэх боломжтой.");
+  location.href="login.html";
+  return false;
+ }
+
+ return true;
+}
+
+async function loadStudents(){
+ const {data,error}=await supabase
+  .from("profiles")
+  .select("id,full_name")
+  .eq("role","student");
+
+ if(error)throw error;
+ students=data||[];
+}
+
+async function loadFeedback(){
+ const {data,error}=await supabase
+  .from("feedback")
+  .select("*")
+  .order("created_at",{ascending:false});
+
+ if(error)throw error;
+
+ feedbacks=data||[];
+ updateStats();
+ renderFeedback();
+}
+
+function updateStats(){
+ $("totalCount").textContent=feedbacks.length;
+ $("newCount").textContent=feedbacks.filter(f=>f.status==="new").length;
+ $("readCount").textContent=feedbacks.filter(f=>f.status==="read").length;
+ $("repliedCount").textContent=feedbacks.filter(f=>f.status==="replied").length;
+}
+
+const statusInfo={
+ new:{label:"Шинэ / New",class:"new"},
+ read:{label:"Уншсан / Read",class:"read"},
+ replied:{label:"Хариулсан / Replied",class:"replied"}
+};
+
+function renderFeedback(){
+ const search=$("search").value.toLowerCase().trim();
+ const status=$("filterStatus").value;
+
+ const filtered=feedbacks.filter(f=>{
+  const student=students.find(s=>s.id===f.student_id);
+  const name=(student?.full_name||"").toLowerCase();
+  const subject=(f.subject||"").toLowerCase();
+
+  return (name.includes(search)||subject.includes(search))&&
+   (!status||f.status===status);
+ });
+
+ if(!filtered.length){
+  $("feedbackList").innerHTML=
+   '<p class="empty">Санал хүсэлт олдсонгүй.</p>';
+  return;
+ }
+
+ $("feedbackList").innerHTML=filtered.map(f=>{
+  const student=students.find(s=>s.id===f.student_id);
+  const info=statusInfo[f.status]||statusInfo.new;
+  const rating=Number(f.rating)||0;
+
+  return `
+  <article class="feedback-card">
+   <span class="badge ${info.class}">${info.label}</span>
+
+   <h3>${escapeHTML(student?.full_name||"Тодорхойгүй сурагч")}</h3>
+
+   <p class="muted">${escapeHTML(f.created_at?
+    new Date(f.created_at).toLocaleString("mn-MN"):"")}</p>
+
+   <p class="subject">${escapeHTML(f.subject)}</p>
+
+   <p class="message-text">${escapeHTML(f.message)}</p>
+
+   <div class="rating">
+    ${"★".repeat(rating)}${"☆".repeat(5-rating)}
+    <span class="muted">${rating}/5</span>
+   </div>
+
+   ${f.teacher_reply?`
+    <div class="reply-box">
+     <strong>Багшийн хариу / Teacher Reply</strong>
+     <p class="message-text">${escapeHTML(f.teacher_reply)}</p>
+    </div>
+   `:""}
+
+   <div class="reply-box">
+    <label for="reply-${f.id}">Хариу бичих / Write a Reply</label>
+    <textarea id="reply-${f.id}" placeholder="Сурагчид өгөх хариу...">${escapeHTML(f.teacher_reply||"")}</textarea>
+
+    <div class="actions">
+     <button class="primary" data-reply="${f.id}">Хариу хадгалах / Reply</button>
+
+     ${f.status==="new"?`
+      <button class="secondary" data-read="${f.id}">Уншсан / Mark Read</button>
+     `:""}
+
+     <button class="danger" data-delete="${f.id}">Устгах / Delete</button>
+    </div>
+   </div>
+  </article>`;
+ }).join("");
+}
+
+$("feedbackList").addEventListener("click",async event=>{
+ const replyId=event.target.dataset.reply;
+ const readId=event.target.dataset.read;
+ const deleteId=event.target.dataset.delete;
+
+ if(replyId){
+  const reply=$("reply-"+replyId).value.trim();
+
+  if(!reply){
+   showMessage("Хариу бичнэ үү.","error");
+   return;
+  }
+
+  event.target.disabled=true;
+
+  const {error}=await supabase
+   .from("feedback")
+   .update({
+    teacher_reply:reply,
+    status:"replied"
+   })
+   .eq("id",replyId);
+
+  event.target.disabled=false;
+
+  if(error){
+   showMessage("Хариу хадгалахад алдаа гарлаа: "+error.message,"error");
+   return;
+  }
+
+  showMessage("Хариу амжилттай хадгалагдлаа.");
+  await loadFeedback();
+ }
+
+ if(readId){
+  const {error}=await supabase
+   .from("feedback")
+   .update({status:"read"})
+   .eq("id",readId);
+
+  if(error){
+   showMessage("Төлөв шинэчлэхэд алдаа гарлаа: "+error.message,"error");
+   return;
+  }
+
+  showMessage("Санал хүсэлтийг уншсан гэж тэмдэглэлээ.");
+  await loadFeedback();
+ }
+
+ if(deleteId){
+  if(!confirm("Энэ санал хүсэлтийг устгах уу?"))return;
+
+  const {error}=await supabase
+   .from("feedback")
+   .delete()
+   .eq("id",deleteId);
+
+  if(error){
+   showMessage("Устгахад алдаа гарлаа: "+error.message,"error");
+   return;
+  }
+
+  showMessage("Санал хүсэлт устгагдлаа.");
+  await loadFeedback();
+ }
+});
+
+$("search").addEventListener("input",renderFeedback);
+$("filterStatus").addEventListener("change",renderFeedback);
+
+async function init(){
+ try{
+  const allowed=await checkTeacher();
+  if(!allowed)return;
+
+  await loadStudents();
+  await loadFeedback();
+
+ }catch(error){
+  showMessage("Мэдээлэл ачаалахад алдаа гарлаа: "+error.message,"error");
+ }
+}
+
+init();
+</script>
+</body>
+</html>
