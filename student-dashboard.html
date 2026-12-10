@@ -4,214 +4,301 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Сурагчийн самбар | Student Dashboard</title>
+<title>Student Dashboard | Englishwithmichi</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f6fb;
+  color:#172b4d;
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f3f6fb;
-  color: #263b55;
+.layout{display:flex;min-height:100vh}
+.sidebar{
+  width:250px;
+  flex-shrink:0;
+  background:#10284b;
+  color:white;
+  padding:25px 18px;
 }
-
-header {
-  background: #102b50;
-  color: white;
-  padding: 22px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.brand{font-size:21px;font-weight:bold;margin-bottom:35px}
+.brand span{color:#91b9f2}
+.nav-title{
+  font-size:11px;
+  color:#9eafc8;
+  margin:25px 10px 10px;
+  letter-spacing:1px;
 }
-
-header h2 { font-size: 22px; }
-
-.logout-btn {
-  background: white;
-  color: #102b50;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 7px;
-  font-weight: bold;
-  cursor: pointer;
+.nav a{
+  display:block;
+  color:#dce7f6;
+  text-decoration:none;
+  padding:12px;
+  border-radius:9px;
+  margin:5px 0;
+  font-size:14px;
 }
-
-main {
-  max-width: 1100px;
-  margin: 40px auto;
-  padding: 0 20px;
+.nav a:hover,.nav a.active{
+  background:#24466f;
+  color:white;
 }
-
-.welcome { margin-bottom: 30px; }
-
-.welcome h1 {
-  color: #102b50;
-  margin-bottom: 10px;
-  font-size: 29px;
+.main{flex:1;min-width:0}
+.topbar{
+  background:white;
+  padding:18px 4%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #e7ebf2;
+  gap:12px;
 }
-
-.welcome p { color: #718096; }
-
-.profile-card, .dashboard-card {
-  background: white;
-  padding: 25px;
-  border-radius: 13px;
-  box-shadow: 0 4px 18px rgba(10,35,70,.05);
+.topbar h2{margin:0;font-size:18px}
+.logout{
+  background:#173b70;
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:11px 16px;
+  cursor:pointer;
 }
-
-.profile-card { margin-bottom: 30px; }
-
-.profile-card h3 {
-  color: #102b50;
-  margin-bottom: 15px;
+.container{max-width:1250px;margin:auto;padding:30px 4%}
+.welcome{margin-bottom:25px}
+.welcome h1{font-size:27px;margin:0 0 10px}
+.welcome p{color:#718096;line-height:1.6;margin:5px 0}
+.muted{font-size:13px;color:#718096}
+.profile-card,.panel,.card{
+  background:white;
+  padding:22px;
+  border-radius:14px;
+  box-shadow:0 3px 14px rgba(20,40,70,.05);
 }
-
-.profile-info {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 25px;
+.profile-card{margin-bottom:25px}
+.profile-card h2,.panel h2{font-size:18px;margin:0 0 18px}
+.profile-info{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
 }
-
-.profile-info p { line-height: 1.8; }
-
-.section-title {
-  color: #102b50;
-  margin-bottom: 18px;
+.profile-info p{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  margin:25px 0;
 }
-
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
+.card-label{font-size:14px;color:#718096}
+.number{font-size:27px;font-weight:bold;color:#173b70;margin-top:12px}
+.card-note{font-size:12px;color:#8a98aa;margin-top:7px}
+.panel{margin-bottom:22px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
 }
-
-.dashboard-card h3 {
-  color: #102b50;
-  margin-bottom: 12px;
+.learning-card{
+  background:#f8faff;
+  border:1px solid #e3eaf4;
+  border-radius:11px;
+  padding:19px;
 }
-
-.dashboard-card p {
-  color: #718096;
-  line-height: 1.6;
-  font-size: 14px;
-  margin-bottom: 18px;
+.learning-card h3{font-size:15px;margin:0 0 10px;color:#173b70}
+.learning-card p{
+  font-size:13px;
+  color:#718096;
+  line-height:1.6;
+  margin:0 0 14px;
 }
-
-.dashboard-card a {
-  color: #315b8c;
-  font-weight: bold;
-  text-decoration: none;
+.learning-card a{
+  color:#315b8c;
+  font-size:13px;
+  font-weight:bold;
+  text-decoration:none;
 }
-
-.notice {
-  background: #fff7e6;
-  color: #805b18;
-  padding: 16px;
-  border-radius: 9px;
-  margin-top: 25px;
-  line-height: 1.5;
+.notice{
+  background:#f1f6ff;
+  color:#31527d;
+  padding:16px;
+  border-radius:10px;
+  font-size:14px;
+  line-height:1.6;
+  margin-top:20px;
 }
-
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #718096;
-  font-size: 13px;
+.notice.pending{
+  background:#fff7e6;
+  color:#805b18;
+}
+footer{
+  text-align:center;
+  padding:25px;
+  color:#8a98aa;
+  font-size:12px;
+}
+@media(max-width:900px){
+  .sidebar{width:210px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  .layout{display:block}
+  .sidebar{width:100%;padding:16px}
+  .brand{margin-bottom:12px}
+  .nav-title{margin-top:14px}
+  .nav{display:flex;overflow-x:auto;gap:5px}
+  .nav a{white-space:nowrap;padding:10px;font-size:12px}
+  .stats{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .profile-info{grid-template-columns:1fr}
+  .container{padding:22px 4%}
+  .welcome h1{font-size:22px}
 }
 </style>
 </head>
 
 <body>
+<div class="layout">
 
-<header>
-  <h2>Englishwithmichi</h2>
-  <button class="logout-btn" id="logoutBtn">
-    Гарах / Log Out
-  </button>
+<aside class="sidebar">
+  <div class="brand">Englishwith<span>michi</span></div>
+
+  <div class="nav-title">ҮНДСЭН / MAIN</div>
+  <nav class="nav">
+    <a href="student-dashboard.html" class="active">🏠 Dashboard</a>
+    <a href="#profile">👤 Миний профайл / Profile</a>
+  </nav>
+
+  <div class="nav-title">СУРАЛЦАХ / LEARNING</div>
+  <nav class="nav">
+    <a href="courses.html">📚 Хичээл / Courses</a>
+    <a href="materials.html">📖 Материал / Materials</a>
+    <a href="assignments.html">📝 Даалгавар / Assignments</a>
+    <a href="exams.html">📋 Шалгалт / Exams</a>
+  </nav>
+
+  <div class="nav-title">МИНИЙ ҮР ДҮН / MY RESULTS</div>
+  <nav class="nav">
+    <a href="grades.html">📊 Дүн / Grades</a>
+    <a href="reports.html">📈 Ахиц / Progress</a>
+    <a href="attendance.html">📅 Ирц / Attendance</a>
+    <a href="feedback.html">💬 Санал хүсэлт / Feedback</a>
+  </nav>
+</aside>
+
+<div class="main">
+
+<header class="topbar">
+  <h2>Сурагчийн самбар / Student Portal</h2>
+  <button class="logout" id="logoutBtn">Гарах / Log Out</button>
 </header>
 
-<main>
+<main class="container">
 
 <section class="welcome">
-  <h1 id="welcomeName">Тавтай морилно уу! / Welcome!</h1>
-  <p>Таны хувийн сургалтын самбар / Your personal learning dashboard</p>
+  <h1 id="welcomeName">Тавтай морилно уу! 👋</h1>
+  <p>Таны хувийн сургалтын орчин / Your personal learning space.</p>
+  <p class="muted" id="welcomeEmail">Мэдээлэл ачаалж байна...</p>
 </section>
 
-<section class="profile-card">
-  <h3>Миний профайл / My Profile</h3>
+<section class="profile-card" id="profile">
+  <h2>Миний профайл / My Profile</h2>
 
   <div class="profile-info">
-    <p><strong>Нэр / Name:</strong> <span id="studentName">Уншиж байна...</span></p>
-    <p><strong>Имэйл / Email:</strong> <span id="studentEmail">Уншиж байна...</span></p>
-    <p><strong>Англи хэлний түвшин / English Level:</strong> <span id="studentLevel">Уншиж байна...</span></p>
-    <p><strong>Бүртгэлийн төлөв / Account Status:</strong> <span id="studentStatus">Уншиж байна...</span></p>
+    <p><strong>Нэр / Name:</strong> <span id="studentName">—</span></p>
+    <p><strong>Имэйл / Email:</strong> <span id="studentEmail">—</span></p>
+    <p><strong>Англи хэлний түвшин / English Level:</strong> <span id="studentLevel">—</span></p>
+    <p><strong>Бүртгэлийн төлөв / Account Status:</strong> <span id="studentStatus">—</span></p>
   </div>
 </section>
 
-<h2 class="section-title">
-  Миний сургалтын булан / My Learning Space
-</h2>
-
-<section class="dashboard-grid">
-
-<div class="dashboard-card">
-  <h3>Миний сургалтууд / My Courses</h3>
-  <p>A1–C1 түвшний англи хэлний сургалтуудаа үзээрэй.</p>
-  <p>Access your English courses from A1 to C1.</p>
-  <a href="#">Сургалт үзэх / Explore Courses →</a>
-</div>
-
-<div class="dashboard-card">
-  <h3>Сургалтын материал / Learning Materials</h3>
-  <p>Дүрэм, үгийн сан, унших болон бичих чадвараа хөгжүүлээрэй.</p>
-  <p>Study grammar, vocabulary, reading and writing.</p>
-  <a href="#">Материал үзэх / View Materials →</a>
-</div>
-
-<div class="dashboard-card">
-  <h3>Даалгавар / Assignments</h3>
-  <p>Гэрийн даалгавар болон дадлага ажлаа хийгээрэй.</p>
-  <p>Complete your homework and practice activities.</p>
-  <a href="#">Даалгавраа үзэх / My Assignments →</a>
-</div>
-
-<div class="dashboard-card">
-  <h3>Шалгалт / Tests & Exams</h3>
-  <p>Онлайн шалгалтаар мэдлэгээ шалгаарай.</p>
-  <p>Check your knowledge through online assessments.</p>
-  <a href="#">Шалгалт өгөх / Take a Test →</a>
-</div>
-
-<div class="dashboard-card">
-  <h3>Миний дүн / My Grades</h3>
-  <p>Сургалтын үнэлгээ, шалгалтын дүнгээ хараарай.</p>
-  <p>Review your academic performance and results.</p>
-  <a href="#">Дүн харах / View Grades →</a>
-</div>
-
-<div class="dashboard-card">
-  <h3>Миний ахиц / My Progress</h3>
-  <p>Суралцах ахиц болон ирцээ хянаарай.</p>
-  <p>Monitor your learning progress and attendance.</p>
-  <a href="#">Ахиц харах / View Progress →</a>
-</div>
-
+<section class="stats">
+  <div class="card">
+    <div class="card-label">📚 Миний сургалт / My Courses</div>
+    <div class="number">—</div>
+    <div class="card-note">Сургалтын мэдээлэл удахгүй</div>
+  </div>
+  <div class="card">
+    <div class="card-label">📝 Даалгавар / Assignments</div>
+    <div class="number">—</div>
+    <div class="card-note">Даалгаврын мэдээлэл удахгүй</div>
+  </div>
+  <div class="card">
+    <div class="card-label">📊 Суралцах ахиц / Progress</div>
+    <div class="number">—</div>
+    <div class="card-note">Ахицын мэдээлэл удахгүй</div>
+  </div>
 </section>
 
-<div class="notice" id="pendingNotice" hidden>
-  Таны бүртгэл багшийн зөвшөөрлийг хүлээж байна.
-  / Your account is waiting for teacher approval.
-</div>
+<section class="panel">
+  <h2>Миний сургалтын булан / My Learning Space</h2>
+
+  <div class="grid">
+    <div class="learning-card">
+      <h3>📚 Миний хичээлүүд / My Courses</h3>
+      <p>A1–C1 түвшний англи хэлний сургалтаа үзээрэй.</p>
+      <a href="courses.html">Хичээл үзэх / Explore Courses →</a>
+    </div>
+
+    <div class="learning-card">
+      <h3>📖 Сургалтын материал / Materials</h3>
+      <p>Grammar, Vocabulary, Reading, Writing чадвараа хөгжүүлээрэй.</p>
+      <a href="materials.html">Материал үзэх / View Materials →</a>
+    </div>
+
+    <div class="learning-card">
+      <h3>📝 Даалгавар / Assignments</h3>
+      <p>Гэрийн даалгавар болон дадлага ажлаа хийгээрэй.</p>
+      <a href="assignments.html">Даалгавар үзэх / My Assignments →</a>
+    </div>
+
+    <div class="learning-card">
+      <h3>📋 Шалгалт / Tests & Exams</h3>
+      <p>Онлайн шалгалтаар мэдлэгээ шалгаарай.</p>
+      <a href="exams.html">Шалгалт өгөх / Take a Test →</a>
+    </div>
+
+    <div class="learning-card">
+      <h3>📊 Миний дүн / My Grades</h3>
+      <p>Шалгалт болон сургалтын үнэлгээгээ хараарай.</p>
+      <a href="grades.html">Дүн харах / View Grades →</a>
+    </div>
+
+    <div class="learning-card">
+      <h3>📈 Миний ахиц / My Progress</h3>
+      <p>Суралцах ахиц болон үр дүнгээ хянаарай.</p>
+      <a href="reports.html">Ахиц харах / View Progress →</a>
+    </div>
+
+    <div class="learning-card">
+      <h3>📅 Миний ирц / Attendance</h3>
+      <p>Хичээлдээ оролцсон ирцээ хараарай.</p>
+      <a href="attendance.html">Ирц харах / View Attendance →</a>
+    </div>
+
+    <div class="learning-card">
+      <h3>💬 Багштай холбогдох / Feedback</h3>
+      <p>Асуулт, санал хүсэлтээ багшдаа илгээгээрэй.</p>
+      <a href="feedback.html">Санал илгээх / Send Feedback →</a>
+    </div>
+  </div>
+
+  <div class="notice pending" id="pendingNotice" hidden>
+    Таны бүртгэл багшийн зөвшөөрлийг хүлээж байна.
+    / Your account is waiting for teacher approval.
+  </div>
+
+  <div class="notice" id="activeNotice" hidden>
+    Тавтай морил! Та сургалтын платформд нэвтрэх эрхтэй боллоо.
+    / Welcome! Your learning account is active.
+  </div>
+</section>
 
 </main>
 
 <footer>
-© 2026 Englishwithmichi. Бүх эрх хуулиар хамгаалагдсан.
+© 2026 Englishwithmichi. All rights reserved.
 </footer>
+
+</div>
+</div>
 
 <script type="module">
 import { supabase } from "./supabase.js";
@@ -241,14 +328,19 @@ async function loadStudent() {
 
   if (profile.role !== "student") {
     window.location.href =
-      profile.role === "teacher" || profile.role === "admin"
+      ["teacher", "admin"].includes(profile.role)
         ? "teacher-dashboard.html"
         : "login.html";
     return;
   }
 
+  const name = profile.full_name || "Сурагч";
+
   document.getElementById("welcomeName").textContent =
-    "Тавтай морил, " + (profile.full_name || "Сурагч") + "! / Welcome!";
+    `Тавтай морил, ${name}! 👋`;
+
+  document.getElementById("welcomeEmail").textContent =
+    user.email || "";
 
   document.getElementById("studentName").textContent =
     profile.full_name || "Оруулаагүй / Not provided";
@@ -262,10 +354,18 @@ async function loadStudent() {
   document.getElementById("studentStatus").textContent =
     profile.status === "active"
       ? "Идэвхтэй / Active"
-      : "Хүлээгдэж байна / Pending";
+      : profile.status === "suspended"
+        ? "Түр хаасан / Suspended"
+        : "Хүлээгдэж байна / Pending";
 
-  if (profile.status !== "active") {
+  if (profile.status === "pending") {
     document.getElementById("pendingNotice").hidden = false;
+  } else if (profile.status === "active") {
+    document.getElementById("activeNotice").hidden = false;
+  } else {
+    document.getElementById("pendingNotice").hidden = false;
+    document.getElementById("pendingNotice").textContent =
+      "Таны бүртгэл түр хаагдсан байна. Багштайгаа холбогдоно уу. / Your account is suspended. Please contact your teacher.";
   }
 }
 
