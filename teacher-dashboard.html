@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard | Englishwithmichi</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f4f6fb;
+      color: #172b4d;
+      font-family: Arial, sans-serif;
+    }
+    .topbar {
+      background: #10284b;
+      color: white;
+      padding: 20px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar h2 { margin: 0; }
+    .topbar a { color: white; text-decoration: none; }
+    .container { max-width: 1150px; margin: auto; padding: 30px 5%; }
+    .welcome { margin-bottom: 25px; }
+    .welcome h1 { margin-bottom: 8px; }
+    .welcome p { color: #68778d; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .card, .panel {
+      background: white;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 3px 15px rgba(20,40,70,.06);
+    }
+    .card h3 { font-size: 15px; color: #68778d; }
+    .number { font-size: 30px; font-weight: bold; color: #173b70; }
+    .panel { margin-bottom: 22px; }
+    .panel h2 { margin-top: 0; font-size: 20px; }
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .menu a {
+      display: block;
+      padding: 18px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #173b70;
+      font-weight: bold;
+      background: #fbfcff;
+    }
+    .menu a:hover { background: #edf3fc; }
+    .notice {
+      padding: 15px;
+      background: #fff7e6;
+      border-radius: 10px;
+      color: #805b12;
+      margin-top: 15px;
+    }
+    .muted { color: #68778d; font-size: 14px; }
+    button {
+      border: 0;
+      background: #173b70;
+      color: white;
+      padding: 11px 17px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover { background: #244f8c; }
+    @media(max-width:600px) {
+      .container { padding: 22px 4%; }
+      .topbar { padding: 17px 4%; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <h2>Englishwithmichi</h2>
+  <a href="#" id="logout">Гарах / Log Out</a>
+</header>
+
+<main class="container">
+  <section class="welcome">
+    <h1>Багшийн удирдлагын самбар / Teacher Dashboard</h1>
+    <p>Сургалт, сурагчид болон хичээлийн үйл ажиллагаагаа нэг дор удирдаарай.</p>
+    <p>Manage your students, courses and learning activities in one place.</p>
+    <p id="teacherName" class="muted">Багшийн мэдээлэл ачаалж байна... / Loading profile...</p>
+  </section>
+
+  <section class="stats">
+    <div class="card">
+      <h3>Нийт сурагч / Total Students</h3>
+      <div class="number" id="totalStudents">—</div>
+    </div>
+    <div class="card">
+      <h3>Хүлээгдэж буй / Pending</h3>
+      <div class="number" id="pendingStudents">—</div>
+    </div>
+    <div class="card">
+      <h3>Идэвхтэй сурагч / Active</h3>
+      <div class="number" id="activeStudents">—</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Сургалтын удирдлага / Learning Management</h2>
+    <div class="menu">
+      <a href="students.html">👩‍🎓 Сурагчид / Students</a>
+      <a href="courses.html">📚 Хичээлүүд / Courses</a>
+      <a href="materials.html">📖 Материал / Learning Materials</a>
+      <a href="assignments.html">📝 Даалгавар / Assignments</a>
+      <a href="exams.html">📋 Шалгалт / Exams & Tests</a>
+      <a href="grades.html">📊 Дүн / Grades</a>
+      <a href="attendance.html">📅 Ирц / Attendance</a>
+      <a href="reports.html">📈 Ахицын тайлан / Progress Reports</a>
+      <a href="feedback.html">💬 Санал хүсэлт / Feedback</a>
+    </div>
+    <p class="muted">Эдгээр дэд хуудсуудыг дараагийн алхмуудаар тус тусад нь үүсгэнэ.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Шинэ бүртгэлүүд / New Registrations</h2>
+    <p class="muted">Бүртгэлээ баталгаажуулах шаардлагатай сурагчдын тоог энд харуулна.</p>
+    <div id="registrationMessage">Мэдээлэл ачаалж байна... / Loading...</div>
+  </section>
+
+  <section class="panel">
+    <h2>Багшийн сануулга / Teacher Notice</h2>
+    <p>Сурагчдын бүртгэл, ирц, даалгавар болон ахицыг тогтмол хянаарай.</p>
+    <p class="muted">Review student registrations, attendance, assignments and progress regularly.</p>
+  </section>
+</main>
+
+<script type="module">
+  import { supabase } from "./supabase.js";
+
+  const { data: { user }, error: userError } = await supabase.auth.getUser();
+
+  if (userError || !user) {
+    window.location.href = "login.html";
+  } else {
+    const { data: profile, error } = await supabase
+      .from("profiles")
+      .select("full_name, role, status")
+      .eq("id", user.id)
+      .single();
+
+    if (error || !profile || !["teacher", "admin"].includes(profile.role) || profile.status !== "active") {
+      await supabase.auth.signOut();
+      window.location.href = "login.html";
+    } else {
+      document.getElementById("teacherName").textContent =
+        `Багш: ${profile.full_name || user.email} / Teacher: ${profile.full_name || user.email}`;
+
+      const { data: students, error: studentError } = await supabase
+        .from("profiles")
+        .select("id, status")
+        .eq("role", "student");
+
+      if (studentError) {
+        document.getElementById("registrationMessage").textContent =
+          "Сурагчдын мэдээллийг унших боломжгүй байна. / Unable to load student records.";
+      } else {
+        const list = students || [];
+        document.getElementById("totalStudents").textContent = list.length;
+        document.getElementById("pendingStudents").textContent =
+          list.filter(s => s.status === "pending").length;
+        document.getElementById("activeStudents").textContent =
+          list.filter(s => s.status === "active").length;
+
+        document.getElementById("registrationMessage").textContent =
+          list.filter(s => s.status === "pending").length
+          ? `Хүлээгдэж буй ${list.filter(s => s.status === "pending").length} бүртгэл байна. / Pending registrations need review.`
+          : "Одоогоор хүлээгдэж буй бүртгэл алга. / No pending registrations.";
+      }
+    }
+  }
+
+  document.getElementById("logout").addEventListener("click", async (event) => {
+    event.preventDefault();
+    await supabase.auth.signOut();
+    window.location.href = "login.html";
+  });
+</script>
+
+</body>
+</html>
