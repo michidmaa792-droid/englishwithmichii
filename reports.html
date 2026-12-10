@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тайлан | Englishwithmichi</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#172b4d}
+header{background:#102b50;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h2{font-size:20px}
+.header-actions{display:flex;gap:10px;flex-wrap:wrap}
+header a,header button{color:white;text-decoration:none;background:#25466e;padding:10px 15px;border-radius:8px;border:0;font-size:14px;cursor:pointer}
+main{max-width:1150px;margin:30px auto;padding:0 18px}
+h1{font-size:27px;margin-bottom:8px}
+.subtitle{color:#718096;margin-bottom:24px}
+.section-title{font-size:19px;margin:26px 0 15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat,.panel{background:white;border-radius:13px;padding:20px;box-shadow:0 3px 14px #102b5010}
+.stat p{font-size:13px;color:#718096;line-height:1.5}
+.stat h2{font-size:28px;color:#173b68;margin-top:10px}
+.stat small{display:block;color:#718096;margin-top:6px}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel h2{font-size:18px;margin-bottom:18px}
+.metric{display:flex;justify-content:space-between;gap:12px;margin:15px 0;font-size:14px}
+.metric strong{color:#173b68}
+.bar{height:10px;background:#e8eef6;border-radius:20px;overflow:hidden;margin-top:7px}
+.bar span{display:block;height:100%;background:#28558a;border-radius:20px}
+.level-row{margin:14px 0}
+.level-head{display:flex;justify-content:space-between;font-size:14px}
+.muted{color:#718096;font-size:13px;line-height:1.7}
+.report-table{width:100%;border-collapse:collapse;font-size:14px}
+.report-table th,.report-table td{text-align:left;padding:13px 10px;border-bottom:1px solid #edf0f5}
+.report-table th{color:#718096;font-size:12px}
+.status-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.present{background:#239653}
+.absent{background:#d84a4a}
+.late{background:#e2a12b}
+.excused{background:#5283bd}
+.message{padding:13px;border-radius:8px;margin-bottom:15px;display:none;background:#fff0f0;color:#b42318}
+footer{text-align:center;color:#8a96a8;padding:25px;font-size:12px}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid-two{grid-template-columns:1fr}.report-table{font-size:12px}.report-table th,.report-table td{padding:10px 5px}}
+@media print{
+ body{background:white}
+ header{background:white;color:#172b4d;padding:10px 0}
+ header a,header button{display:none}
+ main{max-width:none;margin:15px 0;padding:0}
+ .stat,.panel{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+ footer{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Englishwithmichi | Багшийн хэсэг</h2>
+<div class="header-actions">
+<a href="teacher-dashboard.html">← Dashboard</a>
+<button onclick="window.print()">Тайлан хэвлэх / Print</button>
+</div>
+</header>
+
+<main>
+
+<h1>Тайлангийн самбар / Reports</h1>
+<p class="subtitle">Сургалтын системийн бодит мэдээлэл, статистик тайлан.</p>
+
+<div id="errorMessage" class="message"></div>
+
+<p class="muted" id="updatedAt">Мэдээлэл ачаалж байна...</p>
+
+<h2 class="section-title">Сурагчдын статистик / Student Statistics</h2>
+
+<div class="stats">
+<div class="stat">
+<p>Нийт сурагч / Total Students</p>
+<h2 id="totalStudents">0</h2>
+</div>
+<div class="stat">
+<p>Идэвхтэй / Active Students</p>
+<h2 id="activeStudents">0</h2>
+</div>
+<div class="stat">
+<p>Хүлээгдэж буй / Pending</p>
+<h2 id="pendingStudents">0</h2>
+</div>
+<div class="stat">
+<p>Түр түдгэлзүүлсэн / Suspended</p>
+<h2 id="suspendedStudents">0</h2>
+</div>
+</div>
+
+<h2 class="section-title">Сургалтын статистик / Learning Statistics</h2>
+
+<div class="stats">
+<div class="stat">
+<p>Нийт хичээл / Courses</p>
+<h2 id="totalCourses">0</h2>
+<small id="publishedCourses">Нийтэлсэн: 0</small>
+</div>
+<div class="stat">
+<p>Сургалтын материал / Materials</p>
+<h2 id="totalMaterials">0</h2>
+<small id="publishedMaterials">Нийтэлсэн: 0</small>
+</div>
+<div class="stat">
+<p>Даалгавар / Assignments</p>
+<h2 id="totalAssignments">0</h2>
+<small id="publishedAssignments">Нийтэлсэн: 0</small>
+</div>
+<div class="stat">
+<p>Шалгалт / Exams</p>
+<h2 id="totalExams">0</h2>
+<small id="publishedExams">Нийтэлсэн: 0</small>
+</div>
+</div>
+
+<h2 class="section-title">Оноо ба ирц / Grades & Attendance</h2>
+
+<div class="stats">
+<div class="stat">
+<p>Нийт дүн / Total Grades</p>
+<h2 id="totalGrades">0</h2>
+</div>
+<div class="stat">
+<p>Дундаж оноо / Average Score</p>
+<h2 id="averageScore">0%</h2>
+</div>
+<div class="stat">
+<p>Нийт ирц / Attendance Records</p>
+<h2 id="totalAttendance">0</h2>
+</div>
+<div class="stat">
+<p>Ирцийн хувь / Present Rate</p>
+<h2 id="attendanceRate">0%</h2>
+</div>
+</div>
+
+<div class="grid-two" style="margin-top:20px">
+
+<section class="panel">
+<h2>Ирцийн задаргаа / Attendance Breakdown</h2>
+
+<div class="metric">
+<span><i class="status-dot present"></i>Ирсэн / Present</span>
+<strong id="presentValue">0</strong>
+</div>
+<div class="bar"><span id="presentBar" style="width:0%"></span></div>
+
+<div class="metric">
+<span><i class="status-dot absent"></i>Ирээгүй / Absent</span>
+<strong id="absentValue">0</strong>
+</div>
+<div class="bar"><span id="absentBar" style="width:0%;background:#d84a4a"></span></div>
+
+<div class="metric">
+<span><i class="status-dot late"></i>Хоцорсон / Late</span>
+<strong id="lateValue">0</strong>
+</div>
+<div class="bar"><span id="lateBar" style="width:0%;background:#e2a12b"></span></div>
+
+<div class="metric">
+<span><i class="status-dot excused"></i>Чөлөөтэй / Excused</span>
+<strong id="excusedValue">0</strong>
+</div>
+<div class="bar"><span id="excusedBar" style="width:0%;background:#5283bd"></span></div>
+
+<p class="muted" style="margin-top:15px">Ирцийн хувь нь нийт бүртгэлээс ирсэн төлөвтэй бүртгэлийн эзлэх хувийг харуулна.</p>
+</section>
+
+<section class="panel">
+<h2>Хичээлийн түвшний задаргаа / Course Levels</h2>
+<p class="muted">A1–C1 түвшний нийтэлсэн болон ноорог хичээлийн тоо.</p>
+
+<div id="levelBreakdown"></div>
+</section>
+
+</div>
+
+<h2 class="section-title">Сүүлийн 30 хоног / Last 30 Days</h2>
+
+<div class="grid-two">
+<section class="panel">
+<h2>Сүүлийн 30 хоногийн дүн</h2>
+<div class="metric">
+<span>Бүртгэгдсэн дүн / Grades</span>
+<strong id="recentGrades">0</strong>
+</div>
+<div class="metric">
+<span>Дундаж оноо / Average</span>
+<strong id="recentAverage">0%</strong>
+</div>
+<p class="muted">Сүүлийн 30 хоногт үүссэн дүнгийн бүртгэл.</p>
+</section>
+
+<section class="panel">
+<h2>Сүүлийн 30 хоногийн ирц</h2>
+<div class="metric">
+<span>Нийт бүртгэл / Records</span>
+<strong id="recentAttendance">0</strong>
+</div>
+<div class="metric">
+<span>Ирсэн / Present</span>
+<strong id="recentPresent">0</strong>
+</div>
+<p class="muted">Сүүлийн 30 хоногт бүртгэгдсэн ирц.</p>
+</section>
+</div>
+
+<h2 class="section-title">Сургалтын хураангуй / Summary</h2>
+
+<section class="panel">
+<table class="report-table">
+<thead>
+<tr>
+<th>Үзүүлэлт / Metric</th>
+<th>Тоо / Count</th>
+<th>Тайлбар / Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Сурагчид</td>
+<td id="summaryStudents">0</td>
+<td>Бүртгэлтэй бүх сурагч</td>
+</tr>
+<tr>
+<td>Нийтэлсэн хичээл</td>
+<td id="summaryCourses">0</td>
+<td>Сурагчдад харагдах хичээл</td>
+</tr>
+<tr>
+<td>Нийтэлсэн материал</td>
+<td id="summaryMaterials">0</td>
+<td>Сурагчдад харагдах материал</td>
+</tr>
+<tr>
+<td>Нийтэлсэн даалгавар</td>
+<td id="summaryAssignments">0</td>
+<td>Сурагчдад харагдах даалгавар</td>
+</tr>
+<tr>
+<td>Нийтэлсэн шалгалт</td>
+<td id="summaryExams">0</td>
+<td>Сурагчдад харагдах шалгалт</td>
+</tr>
+</tbody>
+</table>
+</section>
+
+<p class="muted" style="margin-top:18px">
+* Энэ тайлан нь Supabase-д хадгалагдсан бүртгэлүүд дээр үндэслэнэ. Сурагчдын англи хэлний хувийн түвшний мэдээлэл одоогоор профайлд хадгалагдаагүй тул түвшний хэсэгт хичээлийн түвшинг харуулж байна.
+</p>
+
+</main>
+
+<footer>© 2026 Englishwithmichi. All rights reserved.</footer>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const $=id=>document.getElementById(id);
+
+function showError(message){
+ const box=$("errorMessage");
+ box.textContent="Мэдээлэл ачаалахад алдаа гарлаа: "+message;
+ box.style.display="block";
+}
+
+async function checkTeacher(){
+ const {data:{user},error}=await supabase.auth.getUser();
+
+ if(error||!user){
+  location.href="login.html";
+  return false;
+ }
+
+ const {data:profile,error:profileError}=await supabase
+  .from("profiles")
+  .select("role,status")
+  .eq("id",user.id)
+  .single();
+
+ if(profileError||!profile||
+   !["teacher","admin"].includes(profile.role)||
+   profile.status!=="active"){
+  alert("Зөвхөн идэвхтэй багш нэвтрэх боломжтой.");
+  location.href="login.html";
+  return false;
+ }
+
+ return true;
+}
+
+function setText(id,value){
+ $(id).textContent=value;
+}
+
+function percentage(value,total){
+ return total?((value/total)*100):0;
+}
+
+function averageScore(list){
+ if(!list.length)return 0;
+ return list.reduce((sum,g)=>{
+  return sum+(Number(g.score)/Number(g.total_points)*100);
+ },0)/list.length;
+}
+
+async function getTable(table,columns="*"){
+ const {data,error}=await supabase.from(table).select(columns);
+ if(error)throw new Error(table+": "+error.message);
+ return data||[];
+}
+
+function renderLevels(courses){
+ const levels=["A1","A2","B1","B2","C1"];
+ const max=Math.max(1,...levels.map(level=>
+  courses.filter(c=>c.level===level).length
+ ));
+
+ $("levelBreakdown").innerHTML=levels.map(level=>{
+  const count=courses.filter(c=>c.level===level).length;
+  const width=count/max*100;
+
+  return `
+   <div class="level-row">
+    <div class="level-head">
+     <strong>${level}</strong>
+     <span>${count} хичээл</span>
+    </div>
+    <div class="bar">
+     <span style="width:${width}%"></span>
+    </div>
+   </div>
+  `;
+ }).join("");
+}
+
+function renderAttendance(attendance){
+ const total=attendance.length;
+ const statuses=["present","absent","late","excused"];
+ const counts={};
+
+ statuses.forEach(status=>{
+  counts[status]=attendance.filter(a=>a.status===status).length;
+ });
+
+ setText("totalAttendance",total);
+ setText("presentValue",counts.present);
+ setText("absentValue",counts.absent);
+ setText("lateValue",counts.late);
+ setText("excusedValue",counts.excused);
+
+ setText("attendanceRate",
+  percentage(counts.present,total).toFixed(1)+"%"
+ );
+
+ const barIds={
+  present:"presentBar",
+  absent:"absentBar",
+  late:"lateBar",
+  excused:"excusedBar"
+ };
+
+ statuses.forEach(status=>{
+  $(barIds[status]).style.width=
+   percentage(counts[status],total)+"%";
+ });
+}
+
+async function loadReports(){
+ const [
+  profiles,courses,materials,assignments,exams,grades,attendance
+ ]=await Promise.all([
+  getTable("profiles","id,role,status"),
+  getTable("courses","id,title,level,status"),
+  getTable("materials","id,status"),
+  getTable("assignments","id,status"),
+  getTable("exams","id,status"),
+  getTable("grades","id,score,total_points,created_at"),
+  getTable("attendance","id,status,attendance_date,created_at")
+ ]);
+
+ const students=profiles.filter(p=>p.role==="student");
+ const active=students.filter(p=>p.status==="active").length;
+ const pending=students.filter(p=>p.status==="pending").length;
+ const suspended=students.filter(p=>p.status==="suspended").length;
+
+ setText("totalStudents",students.length);
+ setText("activeStudents",active);
+ setText("pendingStudents",pending);
+ setText("suspendedStudents",suspended);
+
+ setText("totalCourses",courses.length);
+ setText("publishedCourses", "Нийтэлсэн: "+courses.filter(x=>x.status==="published").length);
+
+ setText("totalMaterials",materials.length);
+ setText("publishedMaterials","Нийтэлсэн: "+materials.filter(x=>x.status==="published").length);
+
+ setText("totalAssignments",assignments.length);
+ setText("publishedAssignments","Нийтэлсэн: "+assignments.filter(x=>x.status==="published").length);
+
+ setText("totalExams",exams.length);
+ setText("publishedExams","Нийтэлсэн: "+exams.filter(x=>x.status==="published").length);
+
+ setText("totalGrades",grades.length);
+ setText("averageScore",averageScore(grades).toFixed(1)+"%");
+
+ renderAttendance(attendance);
+ renderLevels(courses);
+
+ setText("summaryStudents",students.length);
+ setText("summaryCourses",courses.filter(x=>x.status==="published").length);
+ setText("summaryMaterials",materials.filter(x=>x.status==="published").length);
+ setText("summaryAssignments",assignments.filter(x=>x.status==="published").length);
+ setText("summaryExams",exams.filter(x=>x.status==="published").length);
+
+ const cutoff=new Date();
+ cutoff.setDate(cutoff.getDate()-30);
+
+ const recentGrades=grades.filter(g=>g.created_at&&new Date(g.created_at)>=cutoff);
+ const recentAttendance=attendance.filter(a=>{
+  const date=a.attendance_date||a.created_at;
+  return date&&new Date(date)>=cutoff;
+ });
+
+ setText("recentGrades",recentGrades.length);
+ setText("recentAverage",averageScore(recentGrades).toFixed(1)+"%");
+ setText("recentAttendance",recentAttendance.length);
+ setText("recentPresent",recentAttendance.filter(a=>a.status==="present").length);
+
+ setText("updatedAt","Сүүлд шинэчилсэн: "+new Date().toLocaleString("mn-MN"));
+}
+
+async function init(){
+ try{
+  const allowed=await checkTeacher();
+  if(!allowed)return;
+  await loadReports();
+ }catch(error){
+  showError(error.message);
+ }
+}
+
+init();
+</script>
+
+</body>
+</html>
