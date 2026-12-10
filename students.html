@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students Management | Englishwithmichi</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      color: #172b4d;
+    }
+    header {
+      background: #10284b;
+      color: white;
+      padding: 20px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header a { color: white; text-decoration: none; }
+    main { max-width: 1150px; margin: auto; padding: 30px 5%; }
+    .heading { margin-bottom: 25px; }
+    .heading p { color: #68778d; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+    .card, .panel {
+      background: white;
+      padding: 20px;
+      border-radius: 13px;
+      box-shadow: 0 3px 15px rgba(20,40,70,.05);
+    }
+    .card p { color: #68778d; margin-bottom: 8px; }
+    .number { font-size: 28px; font-weight: bold; }
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    input, select {
+      padding: 12px;
+      border: 1px solid #dce3ed;
+      border-radius: 8px;
+      font-size: 14px;
+      background: white;
+    }
+    input { flex: 1; min-width: 180px; }
+    button {
+      border: 0;
+      background: #173b70;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 650px; }
+    th, td {
+      text-align: left;
+      padding: 14px 10px;
+      border-bottom: 1px solid #edf0f5;
+      font-size: 14px;
+    }
+    th { color: #68778d; }
+    .status {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      background: #edf0f5;
+    }
+    .pending { color: #936400; background: #fff3d6; }
+    .active { color: #187345; background: #e0f5e9; }
+    .suspended { color: #a32d37; background: #fde8e9; }
+    .message { margin: 15px 0; color: #68778d; }
+    .back { display: inline-block; margin-bottom: 20px; color: #173b70; }
+    @media(max-width:600px) {
+      main { padding: 22px 4%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>Englishwithmichi</h2>
+  <a href="teacher-dashboard.html">← Багшийн самбар / Dashboard</a>
+</header>
+
+<main>
+  <a class="back" href="teacher-dashboard.html">← Буцах / Back</a>
+
+  <section class="heading">
+    <h1>Сурагчдын удирдлага / Students Management</h1>
+    <p>Сурагчдын бүртгэл болон суралцах эрхийг удирдах хэсэг.</p>
+    <p>Manage student accounts and enrollment status.</p>
+  </section>
+
+  <section class="stats">
+    <div class="card">
+      <p>Нийт сурагч / Total</p>
+      <div class="number" id="total">0</div>
+    </div>
+    <div class="card">
+      <p>Хүлээгдэж буй / Pending</p>
+      <div class="number" id="pending">0</div>
+    </div>
+    <div class="card">
+      <p>Идэвхтэй / Active</p>
+      <div class="number" id="active">0</div>
+    </div>
+    <div class="card">
+      <p>Түр түдгэлзүүлсэн / Suspended</p>
+      <div class="number" id="suspended">0</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>Сурагчдын жагсаалт / Student List</h3>
+
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Нэрээр хайх / Search by name">
+      <select id="filter">
+        <option value="all">Бүх төлөв / All statuses</option>
+        <option value="pending">Хүлээгдэж буй / Pending</option>
+        <option value="active">Идэвхтэй / Active</option>
+        <option value="suspended">Түдгэлзүүлсэн / Suspended</option>
+      </select>
+      <button id="refresh">Шинэчлэх / Refresh</button>
+    </div>
+
+    <div id="message" class="message">
+      Мэдээлэл ачаалж байна... / Loading students...
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Нэр / Name</th>
+            <th>Бүртгэсэн огноо / Registered</th>
+            <th>Төлөв / Status</th>
+            <th>Үйлдэл / Action</th>
+          </tr>
+        </thead>
+        <tbody id="studentList"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+  import { supabase } from "./supabase.js";
+
+  const message = document.getElementById("message");
+  const studentList = document.getElementById("studentList");
+
+  let students = [];
+
+  async function initialize() {
+    const { data: { user }, error: authError } =
+      await supabase.auth.getUser();
+
+    if (authError || !user) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    const { data: profile, error } = await supabase
+      .from("profiles")
+      .select("role, status")
+      .eq("id", user.id)
+      .single();
+
+    if (error || !profile ||
+        !["teacher", "admin"].includes(profile.role) ||
+        profile.status !== "active") {
+      await supabase.auth.signOut();
+      window.location.href = "login.html";
+      return;
+    }
+
+    await loadStudents();
+  }
+
+  async function loadStudents() {
+    message.textContent = "Мэдээлэл ачаалж байна... / Loading...";
+    studentList.innerHTML = "";
+
+    const { data, error } = await supabase
+      .from("profiles")
+      .select("id, full_name, role, status, created_at")
+      .eq("role", "student")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      message.textContent =
+        "Мэдээлэл уншигдсангүй. Supabase RLS эрхийг шалгана уу. / Could not load students. Check Supabase RLS policies.";
+      return;
+    }
+
+    students = data || [];
+    updateStats();
+    renderStudents();
+  }
+
+  function updateStats() {
+    document.getElementById("total").textContent = students.length;
+    document.getElementById("pending").textContent =
+      students.filter(s => s.status === "pending").length;
+    document.getElementById("active").textContent =
+      students.filter(s => s.status === "active").length;
+    document.getElementById("suspended").textContent =
+      students.filter(s => s.status === "suspended").length;
+  }
+
+  function renderStudents() {
+    const search = document.getElementById("search")
+      .value.toLowerCase().trim();
+    const filter = document.getElementById("filter").value;
+
+    const filtered = students.filter(student => {
+      const matchesName =
+        (student.full_name || "").toLowerCase().includes(search);
+      const matchesStatus =
+        filter === "all" || student.status === filter;
+      return matchesName && matchesStatus;
+    });
+
+    studentList.innerHTML = "";
+
+    if (!filtered.length) {
+      message.textContent =
+        "Сурагч олдсонгүй. / No students found.";
+      return;
+    }
+
+    message.textContent =
+      `${filtered.length} сурагч / ${filtered.length} students`;
+
+    filtered.forEach((student, index) => {
+      const status = student.status || "pending";
+      const date = student.created_at
+        ? new Date(student.created_at).toLocaleDateString()
+        : "—";
+
+      const row = document.createElement("tr");
+
+      const number = document.createElement("td");
+      number.textContent = index + 1;
+
+      const name = document.createElement("td");
+      name.textContent = student.full_name || "Нэргүй / No name";
+
+      const registered = document.createElement("td");
+      registered.textContent = date;
+
+      const statusCell = document.createElement("td");
+      const badge = document.createElement("span");
+      badge.className = `status ${status}`;
+      badge.textContent = status.toUpperCase();
+      statusCell.appendChild(badge);
+
+      const action = document.createElement("td");
+      const button = document.createElement("button");
+
+      if (status === "pending" || status === "suspended") {
+        button.textContent = "Идэвхжүүлэх / Activate";
+        button.addEventListener("click", () =>
+          updateStatus(student.id, "active", button)
+        );
+      } else {
+        button.textContent = "Түдгэлзүүлэх / Suspend";
+        button.addEventListener("click", () =>
+          updateStatus(student.id, "suspended", button)
+        );
+      }
+
+      action.appendChild(button);
+      row.append(number, name, registered, statusCell, action);
+      studentList.appendChild(row);
+    });
+  }
+
+  async function updateStatus(id, newStatus, button) {
+    const confirmed = confirm(
+      newStatus === "active"
+        ? "Энэ сурагчийг идэвхжүүлэх үү? / Activate this student?"
+        : "Энэ сурагчийг түдгэлзүүлэх үү? / Suspend this student?"
+    );
+
+    if (!confirmed) return;
+
+    button.disabled = true;
+
+    const { error } = await supabase
+      .from("profiles")
+      .update({ status: newStatus })
+      .eq("id", id)
+      .eq("role", "student");
+
+    if (error) {
+      alert("Өөрчлөлт хадгалагдсангүй. Supabase RLS UPDATE эрхийг шалгана уу. / Update failed. Check RLS permissions.");
+      button.disabled = false;
+      return;
+    }
+
+    await loadStudents();
+  }
+
+  document.getElementById("search")
+    .addEventListener("input", renderStudents);
+
+  document.getElementById("filter")
+    .addEventListener("change", renderStudents);
+
+  document.getElementById("refresh")
+    .addEventListener("click", loadStudents);
+
+  initialize();
+</script>
+
+</body>
+</html>
