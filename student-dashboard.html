@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | Англи хэлний багш Мичидмаа</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f6fb;
+      color: #263b55;
+    }
+
+    header {
+      background: #102b50;
+      color: white;
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h2 {
+      font-size: 22px;
+    }
+
+    .logout-btn {
+      background: white;
+      color: #102b50;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 7px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .welcome {
+      margin-bottom: 30px;
+    }
+
+    .welcome h1 {
+      color: #102b50;
+      margin-bottom: 10px;
+      font-size: 29px;
+    }
+
+    .welcome p {
+      color: #718096;
+    }
+
+    .profile-card {
+      background: white;
+      padding: 25px;
+      border-radius: 13px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 18px rgba(10, 35, 70, 0.05);
+    }
+
+    .profile-card h3 {
+      color: #102b50;
+      margin-bottom: 15px;
+    }
+
+    .profile-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .profile-info p {
+      line-height: 1.8;
+    }
+
+    .section-title {
+      color: #102b50;
+      margin-bottom: 18px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .dashboard-card {
+      background: white;
+      padding: 25px;
+      border-radius: 13px;
+      box-shadow: 0 4px 18px rgba(10, 35, 70, 0.05);
+    }
+
+    .dashboard-card h3 {
+      color: #102b50;
+      margin-bottom: 12px;
+    }
+
+    .dashboard-card p {
+      color: #718096;
+      line-height: 1.6;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .dashboard-card a {
+      color: #315b8c;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .notice {
+      background: #fff7e6;
+      color: #805b18;
+      padding: 16px;
+      border-radius: 9px;
+      margin-top: 25px;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #718096;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h2>Englishwithmichi</h2>
+    <button class="logout-btn" id="logoutBtn">Log Out</button>
+  </header>
+
+  <main>
+
+    <section class="welcome">
+      <h1 id="welcomeName">Welcome, Student!</h1>
+      <p>Your personal English learning dashboard.</p>
+    </section>
+
+    <section class="profile-card">
+      <h3>My Profile</h3>
+
+      <div class="profile-info">
+        <p><strong>Full Name:</strong> <span id="studentName">Loading...</span></p>
+        <p><strong>Email:</strong> <span id="studentEmail">Loading...</span></p>
+        <p><strong>English Level:</strong> <span id="studentLevel">Loading...</span></p>
+        <p><strong>Account Status:</strong> <span id="studentStatus">Loading...</span></p>
+      </div>
+    </section>
+
+    <h2 class="section-title">My Learning Space</h2>
+
+    <section class="dashboard-grid">
+
+      <div class="dashboard-card">
+        <h3>My Courses</h3>
+        <p>Access your English courses from A1 to C1.</p>
+        <a href="#">Explore Courses →</a>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>Learning Materials</h3>
+        <p>Study grammar, vocabulary, reading and writing.</p>
+        <a href="#">View Materials →</a>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>Assignments</h3>
+        <p>Complete your homework and practice activities.</p>
+        <a href="#">My Assignments →</a>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>Tests & Exams</h3>
+        <p>Check your knowledge through online assessments.</p>
+        <a href="#">Take a Test →</a>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>My Grades</h3>
+        <p>Review your academic performance and results.</p>
+        <a href="#">View Grades →</a>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>My Progress</h3>
+        <p>Monitor your learning progress and attendance.</p>
+        <a href="#">View Progress →</a>
+      </div>
+
+    </section>
+
+    <div class="notice" id="pendingNotice" hidden>
+      Your account is waiting for teacher approval.
+    </div>
+
+  </main>
+
+  <footer>
+    © 2026 Englishwithmichi. All rights reserved.
+  </footer>
+
+  <script type="module">
+    import { supabase } from "./supabase.js";
+
+    async function loadStudent() {
+      const { data: authData, error: authError } =
+        await supabase.auth.getUser();
+
+      if (authError || !authData.user) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      const user = authData.user;
+
+      const { data: profile, error } = await supabase
+        .from("profiles")
+        .select("full_name, role, status")
+        .eq("id", user.id)
+        .single();
+
+      if (error || !profile) {
+        document.getElementById("welcomeName").textContent =
+          "Profile unavailable";
+        return;
+      }
+
+      if (profile.role !== "student") {
+        window.location.href =
+          profile.role === "teacher" || profile.role === "admin"
+            ? "teacher-dashboard.html"
+            : "login.html";
+        return;
+      }
+
+      document.getElementById("welcomeName").textContent =
+        "Welcome, " + (profile.full_name || "Student") + "!";
+
+      document.getElementById("studentName").textContent =
+        profile.full_name || "Not provided";
+
+      document.getElementById("studentEmail").textContent =
+        user.email || "";
+
+      document.getElementById("studentLevel").textContent =
+        user.user_metadata?.english_level || "Not selected";
+
+      document.getElementById("studentStatus").textContent =
+        profile.status;
+
+      if (profile.status !== "active") {
+        document.getElementById("pendingNotice").hidden = false;
+      }
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await supabase.auth.signOut();
+      window.location.href = "login.html";
+    });
+
+    loadStudent();
+  </script>
+
+</body>
+</html>
