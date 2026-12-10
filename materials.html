@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materials | Englishwithmichi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#172b4d}
+header{background:#102b50;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:white;text-decoration:none;background:#294d78;padding:10px 15px;border-radius:8px}
+.container{max-width:1150px;margin:35px auto;padding:0 20px}
+.heading{margin-bottom:25px}
+.heading h1{font-size:27px;margin-bottom:8px}
+.heading p{color:#64748b;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:25px}
+.stat,.panel{background:white;padding:22px;border-radius:13px;box-shadow:0 3px 15px rgba(0,0,0,.04)}
+.stat p{color:#64748b;font-size:14px;margin-bottom:9px}
+.stat h2{font-size:27px;color:#16385f}
+.panel{margin-bottom:25px}
+.panel h2{font-size:19px;margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:14px;font-weight:bold}
+input,textarea,select{width:100%;padding:12px;border:1px solid #d8e0eb;border-radius:8px;font-size:14px;font-family:inherit;background:white}
+textarea{min-height:95px;resize:vertical}
+button{border:none;border-radius:8px;padding:11px 16px;cursor:pointer;font-weight:bold;font-size:14px}
+.primary{background:#173e69;color:white}
+.secondary{background:#e8eef6;color:#173e69}
+.danger{background:#fee2e2;color:#b91c1c}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.material-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:17px}
+.material-card{background:white;padding:21px;border-radius:12px;border:1px solid #e5eaf1}
+.category{display:inline-block;padding:6px 11px;background:#e7eef8;color:#173e69;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:14px}
+.material-card h3{font-size:18px;margin-bottom:10px}
+.material-card p{color:#64748b;font-size:14px;line-height:1.6;margin-bottom:12px;overflow-wrap:anywhere}
+.status{font-size:12px;font-weight:bold;margin:12px 0}
+.material-card a{color:#1d4ed8;font-size:14px;overflow-wrap:anywhere}
+#message{margin-top:15px;font-size:14px;line-height:1.5}
+.hidden{display:none}
+@media(max-width:650px){.stats{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.heading h1{font-size:23px}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>Englishwithmichi</h2>
+<a href="teacher-dashboard.html">← Dashboard / Самбар</a>
+</header>
+
+<main class="container">
+<div class="heading">
+<h1>Сургалтын материал / Learning Materials</h1>
+<p>Сургалтын материалуудаа нэг дор үүсгэж, зохион байгуулж, сурагчдад хүргээрэй.</p>
+</div>
+
+<section class="stats">
+<div class="stat"><p>Нийт материал / Total</p><h2 id="total">0</h2></div>
+<div class="stat"><p>Нийтэлсэн / Published</p><h2 id="published">0</h2></div>
+<div class="stat"><p>Ноорог / Drafts</p><h2 id="drafts">0</h2></div>
+</section>
+
+<section class="panel" id="formPanel">
+<h2 id="formTitle">Материал нэмэх / Add Material</h2>
+
+<form id="materialForm">
+<div class="form-grid">
+
+<div class="field full">
+<label>Материалын нэр / Title</label>
+<input id="title" required placeholder="Example: Present Simple Grammar">
+</div>
+
+<div class="field full">
+<label>Тайлбар / Description</label>
+<textarea id="description" placeholder="Describe this material..."></textarea>
+</div>
+
+<div class="field">
+<label>Ангилал / Category</label>
+<select id="category" required>
+<option value="">Select category</option>
+<option value="Grammar">Grammar / Дүрэм</option>
+<option value="Vocabulary">Vocabulary / Үгийн сан</option>
+<option value="Reading">Reading / Унших</option>
+<option value="Writing">Writing / Бичих</option>
+<option value="Listening">Listening / Сонсох</option>
+<option value="Speaking">Speaking / Ярих</option>
+<option value="Other">Other / Бусад</option>
+</select>
+</div>
+
+<div class="field">
+<label>Түвшин / Level</label>
+<select id="level" required>
+<option value="">Select level</option>
+<option value="A1">A1 - Beginner</option>
+<option value="A2">A2 - Elementary</option>
+<option value="B1">B1 - Intermediate</option>
+<option value="B2">B2 - Upper Intermediate</option>
+<option value="C1">C1 - Advanced</option>
+</select>
+</div>
+
+<div class="field full">
+<label>Холбоос / Resource URL</label>
+<input id="content_url" type="url" placeholder="https://example.com/material">
+</div>
+
+<div class="field full">
+<label>Материалын текст / Content Text</label>
+<textarea id="content_text" placeholder="Paste lesson content or instructions here..."></textarea>
+</div>
+
+<div class="field full">
+<label>Төлөв / Status</label>
+<select id="status">
+<option value="draft">Draft / Ноорог</option>
+<option value="published">Published / Нийтлэх</option>
+<option value="archived">Archived / Архив</option>
+</select>
+</div>
+
+</div>
+
+<div class="actions">
+<button class="primary" type="submit" id="saveButton">Save Material / Хадгалах</button>
+<button class="secondary hidden" type="button" id="cancelButton">Cancel / Болих</button>
+</div>
+</form>
+<p id="message"></p>
+</section>
+
+<section class="panel">
+<h2>Материалын жагсаалт / Materials List</h2>
+<div id="materialList" class="material-grid">Loading...</div>
+</section>
+</main>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const form = document.getElementById("materialForm");
+const list = document.getElementById("materialList");
+const message = document.getElementById("message");
+let materials = [];
+let editingId = null;
+
+function notify(text,color="#173e69"){
+message.textContent=text;
+message.style.color=color;
+}
+
+function safe(value=""){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+})[c]);
+}
+
+async function checkTeacher(){
+const {data:{user},error}=await supabase.auth.getUser();
+if(error||!user){location.href="login.html";return false;}
+
+const {data:profile,error:profileError}=await supabase
+.from("profiles").select("role,status").eq("id",user.id).single();
+
+if(profileError||!profile||!["teacher","admin"].includes(profile.role)||profile.status!=="active"){
+notify("Access denied / Нэвтрэх эрхгүй.","#b91c1c");
+return false;
+}
+return true;
+}
+
+async function loadMaterials(){
+list.textContent="Loading...";
+const {data,error}=await supabase.from("materials")
+.select("*").order("created_at",{ascending:false});
+
+if(error){list.textContent=error.message;return;}
+
+materials=data||[];
+document.getElementById("total").textContent=materials.length;
+document.getElementById("published").textContent=materials.filter(m=>m.status==="published").length;
+document.getElementById("drafts").textContent=materials.filter(m=>m.status==="draft").length;
+render();
+}
+
+function render(){
+if(!materials.length){
+list.textContent="Одоогоор материал байхгүй байна. / No materials yet.";
+return;
+}
+
+const labels={draft:"Draft / Ноорог",published:"Published / Нийтэлсэн",archived:"Archived / Архив"};
+
+list.innerHTML=materials.map(m=>`
+<article class="material-card">
+<span class="category">${safe(m.category)}</span>
+<h3>${safe(m.title)}</h3>
+<p>${safe(m.description||"No description")}</p>
+<p><strong>Level:</strong> ${safe(m.level)}</p>
+<div class="status">${labels[m.status]||safe(m.status)}</div>
+${m.content_url?`<p><a href="${safe(m.content_url)}" target="_blank" rel="noopener noreferrer">Open Resource / Материал нээх ↗</a></p>`:""}
+<div class="actions">
+<button class="secondary" data-edit="${safe(m.id)}">Edit / Засах</button>
+<button class="danger" data-delete="${safe(m.id)}">Delete / Устгах</button>
+</div>
+</article>`).join("");
+}
+
+form.addEventListener("submit",async e=>{
+e.preventDefault();
+
+const {data:{user}}=await supabase.auth.getUser();
+if(!user){notify("Please log in again.","#b91c1c");return;}
+
+const payload={
+title:document.getElementById("title").value.trim(),
+description:document.getElementById("description").value.trim(),
+category:document.getElementById("category").value,
+level:document.getElementById("level").value,
+content_url:document.getElementById("content_url").value.trim()||null,
+content_text:document.getElementById("content_text").value.trim()||null,
+status:document.getElementById("status").value
+};
+
+if(!payload.title||!payload.category||!payload.level){
+notify("Please complete required fields.","#b91c1c");return;
+}
+
+document.getElementById("saveButton").disabled=true;
+notify("Saving...");
+
+let result;
+
+if(editingId){
+result=await supabase.from("materials").update(payload).eq("id",editingId);
+}else{
+result=await supabase.from("materials").insert({...payload,created_by:user.id});
+}
+
+document.getElementById("saveButton").disabled=false;
+
+if(result.error){notify(result.error.message,"#b91c1c");return;}
+
+notify("Material saved successfully! / Амжилттай хадгаллаа.","#15803d");
+resetForm();
+await loadMaterials();
+});
+
+function resetForm(){
+form.reset();
+editingId=null;
+document.getElementById("formTitle").textContent="Материал нэмэх / Add Material";
+document.getElementById("saveButton").textContent="Save Material / Хадгалах";
+document.getElementById("cancelButton").classList.add("hidden");
+}
+
+document.getElementById("cancelButton").addEventListener("click",resetForm);
+
+list.addEventListener("click",async e=>{
+const edit=e.target.closest("[data-edit]");
+const del=e.target.closest("[data-delete]");
+
+if(edit){
+const m=materials.find(x=>x.id===edit.dataset.edit);
+if(!m)return;
+
+editingId=m.id;
+document.getElementById("title").value=m.title;
+document.getElementById("description").value=m.description||"";
+document.getElementById("category").value=m.category||"";
+document.getElementById("level").value=m.level;
+document.getElementById("content_url").value=m.content_url||"";
+document.getElementById("content_text").value=m.content_text||"";
+document.getElementById("status").value=m.status;
+
+document.getElementById("formTitle").textContent="Материал засах / Edit Material";
+document.getElementById("saveButton").textContent="Update / Шинэчлэх";
+document.getElementById("cancelButton").classList.remove("hidden");
+document.getElementById("formPanel").scrollIntoView({behavior:"smooth"});
+}
+
+if(del){
+if(!confirm("Delete this material?"))return;
+
+const {error}=await supabase.from("materials")
+.delete().eq("id",del.dataset.delete);
+
+if(error){notify(error.message,"#b91c1c");return;}
+notify("Material deleted.","#15803d");
+await loadMaterials();
+}
+});
+
+async function initialize(){
+if(await checkTeacher())await loadMaterials();
+}
+
+initialize();
+</script>
+</body>
+</html>
