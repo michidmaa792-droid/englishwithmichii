@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assignments | Englishwithmichi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#172b4d}
+header{background:#102b50;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:white;text-decoration:none;background:#294d78;padding:10px 15px;border-radius:8px}
+.container{max-width:1150px;margin:35px auto;padding:0 20px}
+.heading{margin-bottom:25px}
+.heading h1{font-size:27px;margin-bottom:8px}
+.heading p{color:#64748b;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:25px}
+.stat,.panel{background:white;padding:22px;border-radius:13px;box-shadow:0 3px 15px rgba(0,0,0,.04)}
+.stat p{color:#64748b;font-size:14px;margin-bottom:9px}
+.stat h2{font-size:27px;color:#16385f}
+.panel{margin-bottom:25px}
+.panel h2{font-size:19px;margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:14px;font-weight:bold}
+input,textarea,select{width:100%;padding:12px;border:1px solid #d8e0eb;border-radius:8px;font-size:14px;font-family:inherit;background:white}
+textarea{min-height:95px;resize:vertical}
+button{border:none;border-radius:8px;padding:11px 16px;cursor:pointer;font-weight:bold;font-size:14px}
+.primary{background:#173e69;color:white}
+.secondary{background:#e8eef6;color:#173e69}
+.danger{background:#fee2e2;color:#b91c1c}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.assignment-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:17px}
+.assignment-card{background:white;padding:21px;border-radius:12px;border:1px solid #e5eaf1}
+.level{display:inline-block;padding:6px 11px;background:#e7eef8;color:#173e69;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:14px}
+.assignment-card h3{font-size:18px;margin-bottom:10px}
+.assignment-card p{color:#64748b;font-size:14px;line-height:1.6;margin-bottom:10px;overflow-wrap:anywhere}
+.status{font-size:12px;font-weight:bold;margin:12px 0}
+#message{margin-top:15px;font-size:14px;line-height:1.5}
+.hidden{display:none}
+@media(max-width:650px){.stats{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.heading h1{font-size:23px}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>Englishwithmichi</h2>
+<a href="teacher-dashboard.html">← Dashboard / Самбар</a>
+</header>
+
+<main class="container">
+
+<div class="heading">
+<h1>Даалгавар / Assignments</h1>
+<p>Сурагчдад зориулсан даалгавар үүсгэж, хугацаа болон оноог удирдаарай.</p>
+</div>
+
+<section class="stats">
+<div class="stat"><p>Нийт даалгавар / Total</p><h2 id="total">0</h2></div>
+<div class="stat"><p>Нийтэлсэн / Published</p><h2 id="published">0</h2></div>
+<div class="stat"><p>Ноорог / Drafts</p><h2 id="drafts">0</h2></div>
+</section>
+
+<section class="panel" id="formPanel">
+<h2 id="formTitle">Даалгавар нэмэх / Add Assignment</h2>
+
+<form id="assignmentForm">
+<div class="form-grid">
+
+<div class="field full">
+<label>Даалгаврын нэр / Title</label>
+<input id="title" required placeholder="Example: Unit 1 Grammar Practice">
+</div>
+
+<div class="field full">
+<label>Тайлбар / Instructions</label>
+<textarea id="description" placeholder="Write assignment instructions..."></textarea>
+</div>
+
+<div class="field">
+<label>Холбогдох курс / Course</label>
+<select id="course">
+<option value="">No specific course</option>
+</select>
+</div>
+
+<div class="field">
+<label>Түвшин / Level</label>
+<select id="level" required>
+<option value="">Select level</option>
+<option value="A1">A1 - Beginner</option>
+<option value="A2">A2 - Elementary</option>
+<option value="B1">B1 - Intermediate</option>
+<option value="B2">B2 - Upper Intermediate</option>
+<option value="C1">C1 - Advanced</option>
+</select>
+</div>
+
+<div class="field">
+<label>Эцсийн хугацаа / Due Date</label>
+<input id="due_date" type="datetime-local">
+</div>
+
+<div class="field">
+<label>Нийт оноо / Total Points</label>
+<input id="total_points" type="number" min="1" max="10000" value="100" required>
+</div>
+
+<div class="field full">
+<label>Төлөв / Status</label>
+<select id="status">
+<option value="draft">Draft / Ноорог</option>
+<option value="published">Published / Нийтлэх</option>
+<option value="archived">Archived / Архив</option>
+</select>
+</div>
+
+</div>
+
+<div class="actions">
+<button class="primary" type="submit" id="saveButton">Save Assignment / Хадгалах</button>
+<button class="secondary hidden" type="button" id="cancelButton">Cancel / Болих</button>
+</div>
+</form>
+<p id="message"></p>
+</section>
+
+<section class="panel">
+<h2>Даалгаврын жагсаалт / Assignment List</h2>
+<div id="assignmentList" class="assignment-grid">Loading...</div>
+</section>
+
+</main>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const form=document.getElementById("assignmentForm");
+const list=document.getElementById("assignmentList");
+const message=document.getElementById("message");
+let assignments=[];
+let editingId=null;
+
+function notify(text,color="#173e69"){
+message.textContent=text;
+message.style.color=color;
+}
+
+function safe(value=""){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+})[c]);
+}
+
+async function checkTeacher(){
+const {data:{user},error}=await supabase.auth.getUser();
+if(error||!user){location.href="login.html";return false;}
+
+const {data:profile,error:profileError}=await supabase
+.from("profiles").select("role,status").eq("id",user.id).single();
+
+if(profileError||!profile||!["teacher","admin"].includes(profile.role)||profile.status!=="active"){
+notify("Access denied / Нэвтрэх эрхгүй.","#b91c1c");
+return false;
+}
+return true;
+}
+
+async function loadCourses(){
+const {data,error}=await supabase.from("courses")
+.select("id,title,level").order("title");
+
+if(error){
+notify("Course loading error: "+error.message,"#b91c1c");
+return;
+}
+
+const select=document.getElementById("course");
+select.innerHTML='<option value="">No specific course</option>';
+
+(data||[]).forEach(course=>{
+const option=document.createElement("option");
+option.value=course.id;
+option.textContent=course.title+" ("+course.level+")";
+select.appendChild(option);
+});
+}
+
+async function loadAssignments(){
+list.textContent="Loading...";
+
+const {data,error}=await supabase.from("assignments")
+.select("*,courses(title)").order("created_at",{ascending:false});
+
+if(error){list.textContent=error.message;return;}
+
+assignments=data||[];
+
+document.getElementById("total").textContent=assignments.length;
+document.getElementById("published").textContent=assignments.filter(a=>a.status==="published").length;
+document.getElementById("drafts").textContent=assignments.filter(a=>a.status==="draft").length;
+
+render();
+}
+
+function render(){
+if(!assignments.length){
+list.textContent="Одоогоор даалгавар байхгүй байна. / No assignments yet.";
+return;
+}
+
+const labels={draft:"Draft / Ноорог",published:"Published / Нийтэлсэн",archived:"Archived / Архив"};
+
+list.innerHTML=assignments.map(a=>`
+<article class="assignment-card">
+<span class="level">${safe(a.level)}</span>
+<h3>${safe(a.title)}</h3>
+<p>${safe(a.description||"No description")}</p>
+<p><strong>Course:</strong> ${safe(a.courses?.title||"General")}</p>
+<p><strong>Due:</strong> ${a.due_date?new Date(a.due_date).toLocaleString():"Not set"}</p>
+<p><strong>Points:</strong> ${safe(a.total_points)}</p>
+<div class="status">${labels[a.status]||safe(a.status)}</div>
+<div class="actions">
+<button class="secondary" data-edit="${safe(a.id)}">Edit / Засах</button>
+<button class="danger" data-delete="${safe(a.id)}">Delete / Устгах</button>
+</div>
+</article>`).join("");
+}
+
+form.addEventListener("submit",async e=>{
+e.preventDefault();
+
+const {data:{user}}=await supabase.auth.getUser();
+if(!user){notify("Please log in again.","#b91c1c");return;}
+
+const points=Number(document.getElementById("total_points").value);
+
+if(!Number.isFinite(points)||points<1||points>10000){
+notify("Please enter valid total points.","#b91c1c");
+return;
+}
+
+const dueValue=document.getElementById("due_date").value;
+
+const payload={
+title:document.getElementById("title").value.trim(),
+description:document.getElementById("description").value.trim(),
+course_id:document.getElementById("course").value||null,
+level:document.getElementById("level").value,
+due_date:dueValue?new Date(dueValue).toISOString():null,
+total_points:points,
+status:document.getElementById("status").value
+};
+
+if(!payload.title||!payload.level){
+notify("Please complete required fields.","#b91c1c");
+return;
+}
+
+document.getElementById("saveButton").disabled=true;
+notify("Saving...");
+
+let result;
+
+if(editingId){
+result=await supabase.from("assignments").update(payload).eq("id",editingId);
+}else{
+result=await supabase.from("assignments").insert({...payload,created_by:user.id});
+}
+
+document.getElementById("saveButton").disabled=false;
+
+if(result.error){notify(result.error.message,"#b91c1c");return;}
+
+notify("Assignment saved successfully! / Амжилттай хадгаллаа.","#15803d");
+resetForm();
+await loadAssignments();
+});
+
+function resetForm(){
+form.reset();
+editingId=null;
+document.getElementById("total_points").value=100;
+document.getElementById("formTitle").textContent="Даалгавар нэмэх / Add Assignment";
+document.getElementById("saveButton").textContent="Save Assignment / Хадгалах";
+document.getElementById("cancelButton").classList.add("hidden");
+}
+
+document.getElementById("cancelButton").addEventListener("click",resetForm);
+
+list.addEventListener("click",async e=>{
+const edit=e.target.closest("[data-edit]");
+const del=e.target.closest("[data-delete]");
+
+if(edit){
+const a=assignments.find(x=>x.id===edit.dataset.edit);
+if(!a)return;
+
+editingId=a.id;
+document.getElementById("title").value=a.title;
+document.getElementById("description").value=a.description||"";
+document.getElementById("course").value=a.course_id||"";
+document.getElementById("level").value=a.level;
+document.getElementById("due_date").value=a.due_date
+?new Date(new Date(a.due_date).getTime()-new Date(a.due_date).getTimezoneOffset()*60000).toISOString().slice(0,16):"";
+document.getElementById("total_points").value=a.total_points;
+document.getElementById("status").value=a.status;
+
+document.getElementById("formTitle").textContent="Даалгавар засах / Edit Assignment";
+document.getElementById("saveButton").textContent="Update / Шинэчлэх";
+document.getElementById("cancelButton").classList.remove("hidden");
+document.getElementById("formPanel").scrollIntoView({behavior:"smooth"});
+}
+
+if(del){
+if(!confirm("Delete this assignment?"))return;
+
+const {error}=await supabase.from("assignments")
+.delete().eq("id",del.dataset.delete);
+
+if(error){notify(error.message,"#b91c1c");return;}
+
+notify("Assignment deleted.","#15803d");
+await loadAssignments();
+}
+});
+
+async function initialize(){
+if(await checkTeacher()){
+await loadCourses();
+await loadAssignments();
+}
+}
+
+initialize();
+</script>
+</body>
+</html>
