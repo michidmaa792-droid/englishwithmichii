@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="mn">
 <head>
@@ -7,149 +6,78 @@
 <title>Student Dashboard | Englishwithmichi</title>
 
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f4f6fb;
-  color:#172b4d;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#172b4d}
 .layout{display:flex;min-height:100vh}
-.sidebar{
-  width:250px;
-  flex-shrink:0;
-  background:#10284b;
-  color:white;
-  padding:25px 18px;
-}
-.brand{font-size:21px;font-weight:bold;margin-bottom:35px}
-.brand span{color:#91b9f2}
-.nav-title{
-  font-size:11px;
-  color:#9eafc8;
-  margin:25px 10px 10px;
-  letter-spacing:1px;
-}
-.nav a{
-  display:block;
-  color:#dce7f6;
-  text-decoration:none;
-  padding:12px;
-  border-radius:9px;
-  margin:5px 0;
-  font-size:14px;
-}
-.nav a:hover,.nav a.active{
-  background:#24466f;
-  color:white;
-}
+.sidebar{width:245px;background:#102b50;color:white;padding:25px 16px;flex-shrink:0}
+.brand{font-size:21px;font-weight:bold;padding:0 10px 28px}
+.brand span{display:block;font-size:11px;color:#a9bed8;margin-top:7px;font-weight:normal}
+.nav-title{font-size:11px;color:#91a9c6;padding:15px 10px 8px;letter-spacing:1px}
+.nav a{display:block;color:#dce7f5;text-decoration:none;padding:12px 13px;border-radius:8px;margin-bottom:4px;font-size:13px}
+.nav a:hover,.nav a.active{background:#25466e;color:white}
+.nav a.active{border-left:3px solid #79a9e8}
+.logout{margin-top:25px;width:100%;padding:12px;background:#29496d;color:white;border:0;border-radius:8px;cursor:pointer}
 .main{flex:1;min-width:0}
-.topbar{
-  background:white;
-  padding:18px 4%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid #e7ebf2;
-  gap:12px;
+.topbar{background:white;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #102b5008}
+.topbar h2{font-size:19px}
+.profile{display:flex;align-items:center;gap:10px}
+.avatar{width:40px;height:40px;background:#e5edf8;color:#173b68;border-radius:50%;display:grid;place-items:center;font-weight:bold}
+.profile-info strong{font-size:13px;display:block}
+.profile-info small{font-size:11px;color:#718096}
+.content{padding:28px;max-width:1300px;margin:auto}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:24px}
+.welcome h1{font-size:26px;margin-bottom:8px}
+.welcome p{font-size:13px;color:#718096}
+.date{background:white;border:1px solid #e5eaf1;padding:10px 14px;border-radius:8px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:23px}
+.stat{background:white;border-radius:12px;padding:19px;box-shadow:0 3px 14px #102b5009}
+.stat-label{font-size:12px;color:#718096}
+.stat h2{font-size:28px;color:#173b68;margin-top:13px}
+.stat small{font-size:11px;color:#8492a6}
+.stat-icon{font-size:20px;float:right;background:#eaf1fb;padding:8px;border-radius:9px}
+.panel{background:white;border-radius:12px;padding:21px;box-shadow:0 3px 14px #102b5009;margin-bottom:20px;scroll-margin-top:20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
+.panel h3{font-size:17px}
+.panel-head small{font-size:11px;color:#8492a6}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.item{border:1px solid #e7edf4;border-radius:10px;padding:16px;min-width:0}
+.item h4{font-size:14px;color:#173b68;margin-bottom:8px;overflow-wrap:anywhere}
+.item p{font-size:12px;color:#718096;line-height:1.6;margin-bottom:8px;overflow-wrap:anywhere}
+.tag{display:inline-block;background:#eaf1fb;color:#28558a;padding:5px 9px;border-radius:20px;font-size:10px;margin:3px 3px 0 0}
+.empty{font-size:13px;color:#8492a6;padding:12px 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf0f5;font-size:12px}
+th{color:#718096;font-weight:600;background:#f8fafc}
+td{color:#33445c}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;background:#eaf1fb;color:#28558a}
+.notice{background:#eaf1fb;border-radius:10px;padding:16px;color:#25466e;font-size:12px;line-height:1.7}
+.feedback-form{display:grid;gap:12px}
+.feedback-form input,.feedback-form textarea,.feedback-form select{width:100%;padding:12px;border:1px solid #dce4ee;border-radius:8px;font:inherit;font-size:13px;background:white}
+.feedback-form textarea{min-height:100px;resize:vertical}
+.primary-btn{background:#173b68;color:white;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;font-size:13px}
+.primary-btn:hover{background:#254f7d}
+.message{display:none;padding:12px;border-radius:8px;font-size:12px;margin-bottom:15px}
+.success{background:#e5f6ec;color:#18743a}
+.error{background:#fff0f0;color:#b42318}
+.mobile-menu{display:none;background:#173b68;color:white;border:0;padding:9px 12px;border-radius:7px}
+footer{text-align:center;color:#9aa6b7;font-size:11px;padding:20px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:780px){
+.sidebar{position:fixed;left:-260px;top:0;bottom:0;z-index:10;overflow-y:auto;transition:.25s}
+.sidebar.open{left:0}
+.mobile-menu{display:block}
+.topbar{padding:14px 16px}
+.content{padding:20px 14px}
 }
-.topbar h2{margin:0;font-size:18px}
-.logout{
-  background:#173b70;
-  color:white;
-  border:0;
-  border-radius:8px;
-  padding:11px 16px;
-  cursor:pointer;
-}
-.container{max-width:1250px;margin:auto;padding:30px 4%}
-.welcome{margin-bottom:25px}
-.welcome h1{font-size:27px;margin:0 0 10px}
-.welcome p{color:#718096;line-height:1.6;margin:5px 0}
-.muted{font-size:13px;color:#718096}
-.profile-card,.panel,.card{
-  background:white;
-  padding:22px;
-  border-radius:14px;
-  box-shadow:0 3px 14px rgba(20,40,70,.05);
-}
-.profile-card{margin-bottom:25px}
-.profile-card h2,.panel h2{font-size:18px;margin:0 0 18px}
-.profile-info{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px;
-}
-.profile-info p{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;
-  margin:25px 0;
-}
-.card-label{font-size:14px;color:#718096}
-.number{font-size:27px;font-weight:bold;color:#173b70;margin-top:12px}
-.card-note{font-size:12px;color:#8a98aa;margin-top:7px}
-.panel{margin-bottom:22px}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
-}
-.learning-card{
-  background:#f8faff;
-  border:1px solid #e3eaf4;
-  border-radius:11px;
-  padding:19px;
-}
-.learning-card h3{font-size:15px;margin:0 0 10px;color:#173b70}
-.learning-card p{
-  font-size:13px;
-  color:#718096;
-  line-height:1.6;
-  margin:0 0 14px;
-}
-.learning-card a{
-  color:#315b8c;
-  font-size:13px;
-  font-weight:bold;
-  text-decoration:none;
-}
-.notice{
-  background:#f1f6ff;
-  color:#31527d;
-  padding:16px;
-  border-radius:10px;
-  font-size:14px;
-  line-height:1.6;
-  margin-top:20px;
-}
-.notice.pending{
-  background:#fff7e6;
-  color:#805b18;
-}
-footer{
-  text-align:center;
-  padding:25px;
-  color:#8a98aa;
-  font-size:12px;
-}
-@media(max-width:900px){
-  .sidebar{width:210px}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:650px){
-  .layout{display:block}
-  .sidebar{width:100%;padding:16px}
-  .brand{margin-bottom:12px}
-  .nav-title{margin-top:14px}
-  .nav{display:flex;overflow-x:auto;gap:5px}
-  .nav a{white-space:nowrap;padding:10px;font-size:12px}
-  .stats{grid-template-columns:1fr}
-  .grid{grid-template-columns:1fr}
-  .profile-info{grid-template-columns:1fr}
-  .container{padding:22px 4%}
-  .welcome h1{font-size:22px}
+@media(max-width:500px){
+.cards{grid-template-columns:1fr}
+.stats{gap:9px}
+.stat{padding:13px}
+.stat h2{font-size:24px}
+.welcome h1{font-size:22px}
+.profile-info{display:none}
+.panel{padding:16px}
 }
 </style>
 </head>
@@ -157,224 +85,544 @@ footer{
 <body>
 <div class="layout">
 
-<aside class="sidebar">
-  <div class="brand">Englishwith<span>michi</span></div>
+<aside class="sidebar" id="sidebar">
+<div class="brand">
+Englishwithmichi
+<span>STUDENT LEARNING PORTAL</span>
+</div>
 
-  <div class="nav-title">ҮНДСЭН / MAIN</div>
-  <nav class="nav">
-    <a href="student-dashboard.html" class="active">🏠 Dashboard</a>
-    <a href="#profile">👤 Миний профайл / Profile</a>
-  </nav>
+<nav class="nav">
+<div class="nav-title">ҮНДСЭН / MAIN</div>
+<a href="#overview" class="active">▦ Overview / Ерөнхий</a>
 
-  <div class="nav-title">СУРАЛЦАХ / LEARNING</div>
-  <nav class="nav">
-    <a href="courses.html">📚 Хичээл / Courses</a>
-    <a href="materials.html">📖 Материал / Materials</a>
-    <a href="assignments.html">📝 Даалгавар / Assignments</a>
-    <a href="exams.html">📋 Шалгалт / Exams</a>
-  </nav>
+<div class="nav-title">СУРГАЛТ / LEARNING</div>
+<a href="#courses">▤ My Courses / Хичээл</a>
+<a href="#materials">▧ Materials / Материал</a>
+<a href="#assignments">✎ Assignments / Даалгавар</a>
+<a href="#exams">▣ Exams / Шалгалт</a>
 
-  <div class="nav-title">МИНИЙ ҮР ДҮН / MY RESULTS</div>
-  <nav class="nav">
-    <a href="grades.html">📊 Дүн / Grades</a>
-    <a href="reports.html">📈 Ахиц / Progress</a>
-    <a href="attendance.html">📅 Ирц / Attendance</a>
-    <a href="feedback.html">💬 Санал хүсэлт / Feedback</a>
-  </nav>
+<div class="nav-title">ҮНЭЛГЭЭ / PROGRESS</div>
+<a href="#grades">★ My Grades / Миний дүн</a>
+<a href="#attendance">◷ Attendance / Ирц</a>
+
+<div class="nav-title">ХАРИЛЦАА / SUPPORT</div>
+<a href="#feedback">✉ Feedback / Санал хүсэлт</a>
+</nav>
+
+<button class="logout" id="logoutBtn">↪ Гарах / Logout</button>
 </aside>
 
 <div class="main">
 
 <header class="topbar">
-  <h2>Сурагчийн самбар / Student Portal</h2>
-  <button class="logout" id="logoutBtn">Гарах / Log Out</button>
+<div style="display:flex;align-items:center;gap:12px">
+<button class="mobile-menu" id="menuBtn">☰</button>
+<h2>Student Dashboard</h2>
+</div>
+
+<div class="profile">
+<div class="avatar" id="avatar">S</div>
+<div class="profile-info">
+<strong id="studentName">Student</strong>
+<small id="studentEmail">Loading...</small>
+</div>
+</div>
 </header>
 
-<main class="container">
+<main class="content">
 
-<section class="welcome">
-  <h1 id="welcomeName">Тавтай морилно уу! 👋</h1>
-  <p>Таны хувийн сургалтын орчин / Your personal learning space.</p>
-  <p class="muted" id="welcomeEmail">Мэдээлэл ачаалж байна...</p>
+<div id="message" class="message"></div>
+
+<section id="overview">
+<div class="welcome">
+<div>
+<h1>Сайн байна уу, <span id="welcomeName">Сурагч</span>! 👋</h1>
+<p>Өнөөдрийн хичээлдээ амжилттай суралцаарай.</p>
+</div>
+<div class="date" id="currentDate"></div>
+</div>
+
+<div class="stats">
+<div class="stat">
+<span class="stat-icon">📚</span>
+<div class="stat-label">Миний хичээл / Courses</div>
+<h2 id="courseCount">0</h2>
+<small>Нийт хичээл</small>
+</div>
+
+<div class="stat">
+<span class="stat-icon">📝</span>
+<div class="stat-label">Даалгавар / Assignments</div>
+<h2 id="assignmentCount">0</h2>
+<small>Нийт даалгавар</small>
+</div>
+
+<div class="stat">
+<span class="stat-icon">⭐</span>
+<div class="stat-label">Дундаж дүн / Average</div>
+<h2 id="averageGrade">0%</h2>
+<small>Бүртгэгдсэн дүнгийн дундаж</small>
+</div>
+
+<div class="stat">
+<span class="stat-icon">◷</span>
+<div class="stat-label">Ирц / Attendance</div>
+<h2 id="attendanceRate">0%</h2>
+<small>Ирцийн хувь</small>
+</div>
+</div>
+
+<div class="notice">
+<strong>Тавтай морил! / Welcome!</strong><br>
+Энэ хэсгээс та өөрийн хичээл, материал, даалгавар, шалгалт, дүн болон ирцийн мэдээллээ харах боломжтой.
+</div>
 </section>
 
-<section class="profile-card" id="profile">
-  <h2>Миний профайл / My Profile</h2>
-
-  <div class="profile-info">
-    <p><strong>Нэр / Name:</strong> <span id="studentName">—</span></p>
-    <p><strong>Имэйл / Email:</strong> <span id="studentEmail">—</span></p>
-    <p><strong>Англи хэлний түвшин / English Level:</strong> <span id="studentLevel">—</span></p>
-    <p><strong>Бүртгэлийн төлөв / Account Status:</strong> <span id="studentStatus">—</span></p>
-  </div>
+<section class="panel" id="courses">
+<div class="panel-head">
+<h3>📚 Миний хичээлүүд / My Courses</h3>
+<small id="courseTotal">0 хичээл</small>
+</div>
+<div class="cards" id="courseList">
+<p class="empty">Ачаалж байна...</p>
+</div>
 </section>
 
-<section class="stats">
-  <div class="card">
-    <div class="card-label">📚 Миний сургалт / My Courses</div>
-    <div class="number">—</div>
-    <div class="card-note">Сургалтын мэдээлэл удахгүй</div>
-  </div>
-  <div class="card">
-    <div class="card-label">📝 Даалгавар / Assignments</div>
-    <div class="number">—</div>
-    <div class="card-note">Даалгаврын мэдээлэл удахгүй</div>
-  </div>
-  <div class="card">
-    <div class="card-label">📊 Суралцах ахиц / Progress</div>
-    <div class="number">—</div>
-    <div class="card-note">Ахицын мэдээлэл удахгүй</div>
-  </div>
+<section class="panel" id="materials">
+<div class="panel-head">
+<h3>📖 Сургалтын материал / Learning Materials</h3>
+<small id="materialTotal">0 материал</small>
+</div>
+<div class="cards" id="materialList">
+<p class="empty">Ачаалж байна...</p>
+</div>
 </section>
 
-<section class="panel">
-  <h2>Миний сургалтын булан / My Learning Space</h2>
+<section class="panel" id="assignments">
+<div class="panel-head">
+<h3>✏️ Даалгавар / Assignments</h3>
+<small id="assignmentTotal">0 даалгавар</small>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Даалгавар / Title</th>
+<th>Түвшин / Level</th>
+<th>Дуусах хугацаа / Due date</th>
+<th>Оноо / Points</th>
+</tr>
+</thead>
+<tbody id="assignmentList">
+<tr><td colspan="4">Ачаалж байна...</td></tr>
+</tbody>
+</table>
+</div>
+</section>
 
-  <div class="grid">
-    <div class="learning-card">
-      <h3>📚 Миний хичээлүүд / My Courses</h3>
-      <p>A1–C1 түвшний англи хэлний сургалтаа үзээрэй.</p>
-      <a href="courses.html">Хичээл үзэх / Explore Courses →</a>
-    </div>
+<section class="panel" id="exams">
+<div class="panel-head">
+<h3>📝 Шалгалт / Exams</h3>
+<small id="examTotal">0 шалгалт</small>
+</div>
+<div class="cards" id="examList">
+<p class="empty">Ачаалж байна...</p>
+</div>
+</section>
 
-    <div class="learning-card">
-      <h3>📖 Сургалтын материал / Materials</h3>
-      <p>Grammar, Vocabulary, Reading, Writing чадвараа хөгжүүлээрэй.</p>
-      <a href="materials.html">Материал үзэх / View Materials →</a>
-    </div>
+<section class="panel" id="grades">
+<div class="panel-head">
+<h3>⭐ Миний дүн / My Grades</h3>
+<small id="gradeTotal">0 бүртгэл</small>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Төрөл / Type</th>
+<th>Авсан оноо / Score</th>
+<th>Нийт оноо / Total</th>
+<th>Хувь / Percentage</th>
+<th>Багшийн тайлбар / Comment</th>
+</tr>
+</thead>
+<tbody id="gradeList">
+<tr><td colspan="5">Ачаалж байна...</td></tr>
+</tbody>
+</table>
+</div>
+</section>
 
-    <div class="learning-card">
-      <h3>📝 Даалгавар / Assignments</h3>
-      <p>Гэрийн даалгавар болон дадлага ажлаа хийгээрэй.</p>
-      <a href="assignments.html">Даалгавар үзэх / My Assignments →</a>
-    </div>
+<section class="panel" id="attendance">
+<div class="panel-head">
+<h3>◷ Миний ирц / My Attendance</h3>
+<small id="attendanceTotal">0 бүртгэл</small>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Огноо / Date</th>
+<th>Төлөв / Status</th>
+<th>Багшийн тайлбар / Comment</th>
+</tr>
+</thead>
+<tbody id="attendanceList">
+<tr><td colspan="3">Ачаалж байна...</td></tr>
+</tbody>
+</table>
+</div>
+</section>
 
-    <div class="learning-card">
-      <h3>📋 Шалгалт / Tests & Exams</h3>
-      <p>Онлайн шалгалтаар мэдлэгээ шалгаарай.</p>
-      <a href="exams.html">Шалгалт өгөх / Take a Test →</a>
-    </div>
+<section class="panel" id="feedback">
+<div class="panel-head">
+<h3>✉️ Санал хүсэлт / Feedback</h3>
+</div>
 
-    <div class="learning-card">
-      <h3>📊 Миний дүн / My Grades</h3>
-      <p>Шалгалт болон сургалтын үнэлгээгээ хараарай.</p>
-      <a href="grades.html">Дүн харах / View Grades →</a>
-    </div>
+<div id="feedbackMessage" class="message"></div>
 
-    <div class="learning-card">
-      <h3>📈 Миний ахиц / My Progress</h3>
-      <p>Суралцах ахиц болон үр дүнгээ хянаарай.</p>
-      <a href="reports.html">Ахиц харах / View Progress →</a>
-    </div>
+<form class="feedback-form" id="feedbackForm">
+<input id="feedbackSubject" type="text" placeholder="Гарчиг / Subject" required maxlength="150">
 
-    <div class="learning-card">
-      <h3>📅 Миний ирц / Attendance</h3>
-      <p>Хичээлдээ оролцсон ирцээ хараарай.</p>
-      <a href="attendance.html">Ирц харах / View Attendance →</a>
-    </div>
+<select id="feedbackRating" required>
+<option value="">Үнэлгээ сонгох / Select rating</option>
+<option value="5">★★★★★ - Маш сайн / Excellent</option>
+<option value="4">★★★★ - Сайн / Good</option>
+<option value="3">★★★ - Дунд / Average</option>
+<option value="2">★★ - Муу / Poor</option>
+<option value="1">★ - Маш муу / Very poor</option>
+</select>
 
-    <div class="learning-card">
-      <h3>💬 Багштай холбогдох / Feedback</h3>
-      <p>Асуулт, санал хүсэлтээ багшдаа илгээгээрэй.</p>
-      <a href="feedback.html">Санал илгээх / Send Feedback →</a>
-    </div>
-  </div>
+<textarea id="feedbackText" placeholder="Санал хүсэлтээ бичнэ үү / Write your feedback..." required maxlength="3000"></textarea>
 
-  <div class="notice pending" id="pendingNotice" hidden>
-    Таны бүртгэл багшийн зөвшөөрлийг хүлээж байна.
-    / Your account is waiting for teacher approval.
-  </div>
+<button class="primary-btn" type="submit" id="feedbackSubmit">Илгээх / Submit Feedback</button>
+</form>
 
-  <div class="notice" id="activeNotice" hidden>
-    Тавтай морил! Та сургалтын платформд нэвтрэх эрхтэй боллоо.
-    / Welcome! Your learning account is active.
-  </div>
+<div style="margin-top:22px">
+<h3 style="font-size:14px;margin-bottom:12px">Миний илгээсэн санал хүсэлт / My Feedback History</h3>
+<div id="feedbackHistory">
+<p class="empty">Ачаалж байна...</p>
+</div>
+</div>
 </section>
 
 </main>
 
-<footer>
-© 2026 Englishwithmichi. All rights reserved.
-</footer>
-
+<footer>© 2026 Englishwithmichi. All rights reserved.</footer>
 </div>
 </div>
 
 <script type="module">
 import { supabase } from "./supabase.js";
 
-async function loadStudent() {
-  const { data: authData, error: authError } =
-    await supabase.auth.getUser();
+const $ = id => document.getElementById(id);
 
-  if (authError || !authData.user) {
-    window.location.href = "login.html";
-    return;
-  }
+let currentUser = null;
 
-  const user = authData.user;
-
-  const { data: profile, error } = await supabase
-    .from("profiles")
-    .select("full_name, role, status")
-    .eq("id", user.id)
-    .single();
-
-  if (error || !profile) {
-    document.getElementById("welcomeName").textContent =
-      "Профайл ачаалж чадсангүй / Profile unavailable";
-    return;
-  }
-
-  if (profile.role !== "student") {
-    window.location.href =
-      ["teacher", "admin"].includes(profile.role)
-        ? "teacher-dashboard.html"
-        : "login.html";
-    return;
-  }
-
-  const name = profile.full_name || "Сурагч";
-
-  document.getElementById("welcomeName").textContent =
-    `Тавтай морил, ${name}! 👋`;
-
-  document.getElementById("welcomeEmail").textContent =
-    user.email || "";
-
-  document.getElementById("studentName").textContent =
-    profile.full_name || "Оруулаагүй / Not provided";
-
-  document.getElementById("studentEmail").textContent =
-    user.email || "";
-
-  document.getElementById("studentLevel").textContent =
-    user.user_metadata?.english_level || "Сонгоогүй / Not selected";
-
-  document.getElementById("studentStatus").textContent =
-    profile.status === "active"
-      ? "Идэвхтэй / Active"
-      : profile.status === "suspended"
-        ? "Түр хаасан / Suspended"
-        : "Хүлээгдэж байна / Pending";
-
-  if (profile.status === "pending") {
-    document.getElementById("pendingNotice").hidden = false;
-  } else if (profile.status === "active") {
-    document.getElementById("activeNotice").hidden = false;
-  } else {
-    document.getElementById("pendingNotice").hidden = false;
-    document.getElementById("pendingNotice").textContent =
-      "Таны бүртгэл түр хаагдсан байна. Багштайгаа холбогдоно уу. / Your account is suspended. Please contact your teacher.";
-  }
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[char]);
 }
 
-document.getElementById("logoutBtn").addEventListener("click", async () => {
+function showMessage(id,text,type){
+ const box=$(id);
+ box.textContent=text;
+ box.className="message "+type;
+ box.style.display="block";
+}
+
+function hideMessage(id){
+ $(id).style.display="none";
+}
+
+function setText(id,value){
+ $(id).textContent=value;
+}
+
+function dateText(value){
+ if(!value)return "Тодорхойгүй";
+ const date=new Date(value);
+ if(Number.isNaN(date.getTime()))return "Тодорхойгүй";
+ return date.toLocaleDateString("mn-MN");
+}
+
+function emptyRow(columns,text){
+ return `<tr><td colspan="${columns}">${escapeHTML(text)}</td></tr>`;
+}
+
+async function getRows(table,columns="*"){
+ const {data,error}=await supabase.from(table).select(columns);
+ if(error)throw new Error(table+": "+error.message);
+ return data||[];
+}
+
+async function checkStudent(){
+ const {data:{user},error}=await supabase.auth.getUser();
+
+ if(error||!user){
+  location.href="login.html";
+  return null;
+ }
+
+ const {data:profile,error:profileError}=await supabase
+  .from("profiles")
+  .select("id,full_name,role,status")
+  .eq("id",user.id)
+  .single();
+
+ if(profileError||!profile){
   await supabase.auth.signOut();
-  window.location.href = "login.html";
+  location.href="login.html";
+  return null;
+ }
+
+ if(profile.role!=="student"){
+  location.href=profile.role==="teacher"||profile.role==="admin"
+   ?"teacher-dashboard.html":"login.html";
+  return null;
+ }
+
+ if(profile.status!=="active"){
+  await supabase.auth.signOut();
+  alert("Таны бүртгэл идэвхжээгүй байна. Багштай холбогдоно уу.");
+  location.href="login.html";
+  return null;
+ }
+
+ return {user,profile};
+}
+
+function renderCourses(rows){
+ setText("courseCount",rows.length);
+ setText("courseTotal",rows.length+" хичээл");
+
+ $("courseList").innerHTML=rows.length?rows.map(item=>`
+  <article class="item">
+   <h4>${escapeHTML(item.title)}</h4>
+   <p>${escapeHTML(item.description||"Тайлбар оруулаагүй.")}</p>
+   <span class="tag">${escapeHTML(item.level)}</span>
+   <span class="tag">Published</span>
+  </article>
+ `).join(""):'<p class="empty">Одоогоор нийтлэгдсэн хичээл алга.</p>';
+}
+
+function renderMaterials(rows){
+ setText("materialTotal",rows.length+" материал");
+
+ $("materialList").innerHTML=rows.length?rows.map(item=>`
+  <article class="item">
+   <h4>${escapeHTML(item.title)}</h4>
+   <p>${escapeHTML(item.description||"Тайлбар оруулаагүй.")}</p>
+   <span class="tag">${escapeHTML(item.level)}</span>
+   <span class="tag">${escapeHTML(item.category||"Материал")}</span>
+   ${item.content_text?`<p>${escapeHTML(item.content_text)}</p>`:""}
+   ${item.content_url?`<p><a href="${escapeHTML(item.content_url)}" target="_blank" rel="noopener noreferrer">Материал нээх / Open material ↗</a></p>`:""}
+  </article>
+ `).join(""):'<p class="empty">Одоогоор нийтлэгдсэн материал алга.</p>';
+}
+
+function renderAssignments(rows){
+ setText("assignmentCount",rows.length);
+ setText("assignmentTotal",rows.length+" даалгавар");
+
+ $("assignmentList").innerHTML=rows.length?rows.map(item=>`
+  <tr>
+   <td>${escapeHTML(item.title)}</td>
+   <td><span class="tag">${escapeHTML(item.level)}</span></td>
+   <td>${dateText(item.due_date)}</td>
+   <td>${escapeHTML(item.total_points??100)}</td>
+  </tr>
+ `).join(""):emptyRow(4,"Одоогоор даалгавар алга.");
+}
+
+function renderExams(rows){
+ setText("examTotal",rows.length+" шалгалт");
+
+ $("examList").innerHTML=rows.length?rows.map(item=>`
+  <article class="item">
+   <h4>${escapeHTML(item.title)}</h4>
+   <p>${escapeHTML(item.description||"Тайлбар оруулаагүй.")}</p>
+   <span class="tag">${escapeHTML(item.level)}</span>
+   <span class="tag">${escapeHTML(item.duration_minutes??60)} минут</span>
+   <p>Огноо: ${dateText(item.exam_date)}</p>
+   <p>Нийт оноо: ${escapeHTML(item.total_points??100)}</p>
+  </article>
+ `).join(""):'<p class="empty">Одоогоор шалгалт нийтлэгдээгүй байна.</p>';
+}
+
+function renderGrades(rows){
+ setText("gradeTotal",rows.length+" бүртгэл");
+
+ const average=rows.length?
+  rows.reduce((sum,g)=>sum+(Number(g.score)/Number(g.total_points)*100),0)/rows.length:0;
+
+ setText("averageGrade",average.toFixed(1)+"%");
+
+ $("gradeList").innerHTML=rows.length?rows.map(item=>{
+  const type=item.assignment_id?"Даалгавар":"Шалгалт";
+  const percent=(Number(item.score)/Number(item.total_points)*100).toFixed(1);
+
+  return `
+   <tr>
+    <td>${type}</td>
+    <td>${escapeHTML(item.score)}</td>
+    <td>${escapeHTML(item.total_points)}</td>
+    <td>${percent}%</td>
+    <td>${escapeHTML(item.teacher_comment||"Тайлбаргүй")}</td>
+   </tr>
+  `;
+ }).join(""):emptyRow(5,"Одоогоор дүн бүртгэгдээгүй байна.");
+}
+
+function renderAttendance(rows){
+ setText("attendanceTotal",rows.length+" бүртгэл");
+
+ const present=rows.filter(r=>r.status==="present").length;
+ const late=rows.filter(r=>r.status==="late").length;
+ const rate=rows.length?((present+late)/rows.length*100):0;
+
+ setText("attendanceRate",rate.toFixed(1)+"%");
+
+ const labels={
+  present:"Ирсэн / Present",
+  absent:"Ирээгүй / Absent",
+  late:"Хоцорсон / Late",
+  excused:"Чөлөөтэй / Excused"
+ };
+
+ $("attendanceList").innerHTML=rows.length?rows.map(item=>`
+  <tr>
+   <td>${dateText(item.attendance_date)}</td>
+   <td><span class="status">${labels[item.status]||escapeHTML(item.status)}</span></td>
+   <td>${escapeHTML(item.teacher_comment||"—")}</td>
+  </tr>
+ `).join(""):emptyRow(3,"Одоогоор ирц бүртгэгдээгүй байна.");
+}
+
+function renderFeedback(rows){
+ $("feedbackHistory").innerHTML=rows.length?rows.map(item=>`
+  <article class="item" style="margin-bottom:10px">
+   <h4>${escapeHTML(item.subject)}</h4>
+   <p>${escapeHTML(item.message)}</p>
+   <span class="tag">Үнэлгээ: ${escapeHTML(item.rating||"—")}/5</span>
+   <span class="tag">${escapeHTML(item.status)}</span>
+   ${item.teacher_reply?`<p><strong>Багшийн хариу:</strong> ${escapeHTML(item.teacher_reply)}</p>`:""}
+   <p>${dateText(item.created_at)}</p>
+  </article>
+ `).join(""):'<p class="empty">Та одоогоор санал хүсэлт илгээгээгүй байна.</p>';
+}
+
+async function loadDashboard(user,profile){
+ const name=profile.full_name||"Сурагч";
+ setText("studentName",name);
+ setText("welcomeName",name);
+ setText("studentEmail",user.email||"");
+
+ setText("avatar",name.trim().split(/\s+/).map(p=>p[0]).join("").slice(0,2).toUpperCase());
+
+ const [
+  courses,materials,assignments,exams,grades,attendance,feedback
+ ]=await Promise.all([
+  getRows("courses","id,title,description,level,status"),
+  getRows("materials","id,title,description,category,level,content_url,content_text,status"),
+  getRows("assignments","id,title,description,level,due_date,total_points,status"),
+  getRows("exams","id,title,description,level,duration_minutes,total_points,exam_date,status"),
+  getRows("grades","id,assignment_id,exam_id,score,total_points,teacher_comment,created_at"),
+  getRows("attendance","id,attendance_date,status,teacher_comment"),
+  getRows("feedback","id,subject,message,rating,status,teacher_reply,created_at")
+ ]);
+
+ renderCourses(courses);
+ renderMaterials(materials);
+ renderAssignments(assignments);
+ renderExams(exams);
+ renderGrades(grades);
+ renderAttendance(attendance);
+ renderFeedback(feedback);
+}
+
+$("feedbackForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+
+ if(!currentUser)return;
+
+ const subject=$("feedbackSubject").value.trim();
+ const message=$("feedbackText").value.trim();
+ const rating=Number($("feedbackRating").value);
+ const button=$("feedbackSubmit");
+
+ if(!subject||!message||rating<1||rating>5){
+  showMessage("feedbackMessage","Бүх талбарыг зөв бөглөнө үү.","error");
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="Илгээж байна...";
+
+ try{
+  const {error}=await supabase.from("feedback").insert({
+   student_id:currentUser.id,
+   subject,
+   message,
+   rating
+  });
+
+  if(error)throw error;
+
+  $("feedbackForm").reset();
+  showMessage("feedbackMessage","Таны санал хүсэлт амжилттай илгээгдлээ!","success");
+
+  const feedback=await getRows("feedback","id,subject,message,rating,status,teacher_reply,created_at");
+  renderFeedback(feedback);
+
+ }catch(error){
+  showMessage("feedbackMessage","Алдаа: "+error.message,"error");
+ }finally{
+  button.disabled=false;
+  button.textContent="Илгээх / Submit Feedback";
+ }
 });
 
-loadStudent();
+$("logoutBtn").addEventListener("click",async()=>{
+ const {error}=await supabase.auth.signOut();
+ if(error){
+  showMessage("message",error.message,"error");
+  return;
+ }
+ location.href="login.html";
+});
+
+$("menuBtn").addEventListener("click",()=>{
+ $("sidebar").classList.toggle("open");
+});
+
+document.querySelectorAll(".nav a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  $("sidebar").classList.remove("open");
+  document.querySelectorAll(".nav a").forEach(a=>a.classList.remove("active"));
+  link.classList.add("active");
+ });
+});
+
+setText("currentDate",new Date().toLocaleDateString("mn-MN",{
+ year:"numeric",month:"long",day:"numeric"
+}));
+
+async function init(){
+ try{
+  const result=await checkStudent();
+  if(!result)return;
+
+  currentUser=result.user;
+  await loadDashboard(result.user,result.profile);
+
+ }catch(error){
+  showMessage("message","Мэдээлэл ачаалахад алдаа гарлаа: "+error.message,"error");
+ }
+}
+
+init();
 </script>
 
 </body>
