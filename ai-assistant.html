@@ -4,309 +4,252 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Michi AI Assistant | Englishwithmichi</title>
+<title>Michi AI | Englishwithmichi</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
- font-family:Arial,sans-serif;
- background:#f3f6fb;
- color:#172b4d;
- min-height:100vh;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.header{
- background:#102b50;
- color:white;
- padding:17px 25px;
- display:flex;
- justify-content:space-between;
- align-items:center;
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #172b4d;
 }
 
-.brand{
- font-size:21px;
- font-weight:bold;
+.header {
+  background: #102a50;
+  color: white;
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 }
 
-.brand small{
- display:block;
- font-size:10px;
- color:#b8c9df;
- font-weight:normal;
- margin-top:5px;
+.logo {
+  font-size: 21px;
+  font-weight: bold;
 }
 
-.back{
- color:white;
- text-decoration:none;
- font-size:13px;
- border:1px solid #ffffff55;
- padding:10px 14px;
- border-radius:8px;
+.logo span {
+  color: #a9c9ff;
 }
 
-.container{
- max-width:1050px;
- margin:30px auto;
- padding:0 18px;
+.header a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
 }
 
-.intro{
- text-align:center;
- margin-bottom:25px;
+.container {
+  max-width: 950px;
+  margin: 25px auto;
+  padding: 0 15px;
 }
 
-.intro h1{
- font-size:27px;
- color:#173b68;
- margin-bottom:9px;
+.intro {
+  margin-bottom: 20px;
 }
 
-.intro p{
- font-size:13px;
- color:#718096;
- line-height:1.6;
+.intro h1 {
+  font-size: 27px;
+  margin-bottom: 8px;
 }
 
-.ai-layout{
- display:grid;
- grid-template-columns:245px 1fr;
- gap:18px;
- align-items:start;
+.intro p {
+  color: #66758c;
+  line-height: 1.6;
 }
 
-.sidebar{
- background:white;
- border-radius:13px;
- padding:20px;
- box-shadow:0 3px 14px #102b5009;
+.settings {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
-.sidebar h3{
- font-size:15px;
- margin-bottom:15px;
+.setting {
+  background: white;
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
 }
 
-.sidebar label{
- display:block;
- font-size:12px;
- font-weight:bold;
- margin:15px 0 8px;
+.setting label {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 8px;
 }
 
-.sidebar select{
- width:100%;
- padding:11px;
- border:1px solid #dce4ee;
- border-radius:8px;
- background:white;
- color:#172b4d;
- font-size:12px;
+.setting select {
+  width: 100%;
+  border: none;
+  outline: none;
+  color: #172b4d;
+  background: white;
+  font-size: 14px;
 }
 
-.topic-btn{
- width:100%;
- text-align:left;
- background:#f4f7fb;
- border:1px solid #e5eaf1;
- padding:11px;
- border-radius:8px;
- margin-bottom:8px;
- cursor:pointer;
- color:#25466e;
- font-size:12px;
+.chat {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(20,40,70,.05);
 }
 
-.topic-btn:hover{
- background:#eaf1fb;
+.chat-header {
+  background: #102a50;
+  color: white;
+  padding: 17px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.chat{
- background:white;
- border-radius:13px;
- overflow:hidden;
- box-shadow:0 3px 14px #102b5009;
+.status {
+  font-size: 12px;
+  color: #b9e8cb;
+  margin-top: 5px;
 }
 
-.chat-header{
- padding:18px 20px;
- border-bottom:1px solid #edf0f5;
- display:flex;
- align-items:center;
- gap:12px;
+.clear-btn {
+  border: 1px solid #ffffff55;
+  background: transparent;
+  color: white;
+  border-radius: 8px;
+  padding: 8px 11px;
+  cursor: pointer;
 }
 
-.ai-avatar{
- width:42px;
- height:42px;
- border-radius:50%;
- background:#eaf1fb;
- display:grid;
- place-items:center;
- font-size:22px;
+.messages {
+  height: 430px;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
 
-.chat-header strong{
- display:block;
- font-size:14px;
+.message {
+  max-width: 85%;
+  padding: 13px 16px;
+  border-radius: 13px;
+  line-height: 1.65;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
-.chat-header small{
- color:#718096;
- font-size:11px;
+.bot {
+  background: #edf3fb;
+  align-self: flex-start;
+  border-bottom-left-radius: 3px;
 }
 
-.online{
- width:8px;
- height:8px;
- background:#27ae60;
- display:inline-block;
- border-radius:50%;
- margin-right:5px;
+.user {
+  background: #173c70;
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 3px;
 }
 
-.chat-messages{
- height:430px;
- overflow-y:auto;
- padding:20px;
- background:#fbfcfe;
+.typing {
+  color: #64748b;
+  font-size: 13px;
+  padding: 0 20px 15px;
+  display: none;
 }
 
-.message-row{
- display:flex;
- margin-bottom:17px;
+.topic-area {
+  padding: 14px 18px 0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
-.message-row.user{
- justify-content:flex-end;
+.topic {
+  border: 1px solid #d5dfed;
+  background: white;
+  color: #24456f;
+  border-radius: 20px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 12px;
 }
 
-.bubble{
- max-width:85%;
- padding:13px 15px;
- border-radius:12px;
- font-size:13px;
- line-height:1.7;
- white-space:pre-wrap;
- overflow-wrap:anywhere;
+.topic.active {
+  background: #173c70;
+  color: white;
+  border-color: #173c70;
 }
 
-.bot .bubble{
- background:#eaf1fb;
- color:#173b68;
- border-top-left-radius:3px;
+.input-area {
+  display: flex;
+  gap: 10px;
+  padding: 17px;
+  border-top: 1px solid #e8edf4;
 }
 
-.user .bubble{
- background:#173b68;
- color:white;
- border-top-right-radius:3px;
+.input-area textarea {
+  flex: 1;
+  resize: none;
+  min-height: 48px;
+  max-height: 120px;
+  border: 1px solid #d5dfed;
+  border-radius: 10px;
+  padding: 13px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
 }
 
-.time{
- font-size:10px;
- color:#9aa6b7;
- margin-top:6px;
+.input-area textarea:focus {
+  border-color: #315f9e;
 }
 
-.suggestions{
- padding:14px 18px;
- border-top:1px solid #edf0f5;
- display:flex;
- gap:8px;
- flex-wrap:wrap;
+.send-btn {
+  background: #173c70;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 0 20px;
+  cursor: pointer;
+  font-weight: bold;
 }
 
-.suggestion{
- border:1px solid #dce4ee;
- background:white;
- padding:8px 11px;
- border-radius:20px;
- color:#25466e;
- font-size:11px;
- cursor:pointer;
+.send-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
 }
 
-.suggestion:hover{
- background:#eaf1fb;
+.footer {
+  text-align: center;
+  color: #8793a5;
+  font-size: 12px;
+  padding: 20px;
 }
 
-.input-area{
- padding:15px;
- border-top:1px solid #edf0f5;
- display:flex;
- gap:10px;
-}
+@media(max-width:600px) {
+  .settings {
+    grid-template-columns: 1fr;
+  }
 
-.input-area textarea{
- flex:1;
- min-width:0;
- resize:none;
- height:48px;
- padding:14px;
- border:1px solid #dce4ee;
- border-radius:9px;
- font-family:Arial,sans-serif;
- font-size:13px;
- outline:none;
-}
+  .messages {
+    height: 55vh;
+  }
 
-.input-area textarea:focus{
- border-color:#6288b5;
-}
+  .message {
+    max-width: 95%;
+  }
 
-.send-btn{
- width:50px;
- border:0;
- border-radius:9px;
- background:#173b68;
- color:white;
- font-size:20px;
- cursor:pointer;
-}
-
-.send-btn:hover{
- background:#254f7d;
-}
-
-.send-btn:disabled{
- opacity:.5;
- cursor:not-allowed;
-}
-
-.clear-btn{
- display:block;
- margin:15px auto 0;
- border:0;
- background:none;
- color:#718096;
- font-size:11px;
- cursor:pointer;
-}
-
-.disclaimer{
- text-align:center;
- color:#9aa6b7;
- font-size:10px;
- padding:15px;
- line-height:1.5;
-}
-
-.typing{
- font-size:12px;
- color:#718096;
- padding:5px 0 12px;
-}
-
-@media(max-width:750px){
- .ai-layout{grid-template-columns:1fr}
- .sidebar{order:2}
- .chat{order:1}
- .chat-messages{height:400px}
- .header{padding:15px}
- .intro h1{font-size:23px}
+  .intro h1 {
+    font-size: 23px;
+  }
 }
 </style>
 </head>
@@ -314,298 +257,226 @@ body{
 <body>
 
 <header class="header">
- <div class="brand">
-  Englishwithmichi
-  <small>MICHI AI LEARNING ASSISTANT</small>
- </div>
- <a href="student-dashboard.html" class="back">
-  ← Dashboard руу буцах
- </a>
+  <div class="logo">Englishwith<span>michi</span></div>
+  <a href="student-dashboard.html">← Student Dashboard</a>
 </header>
 
-<div class="container">
+<main class="container">
 
- <div class="intro">
-  <h1>✦ Michi AI Assistant</h1>
-  <p>
-   Таны хувийн англи хэлний туслах.<br>
-   Англи хэлээ өдөр бүр бага багаар хөгжүүлээрэй!
-  </p>
- </div>
+  <section class="intro">
+    <h1>✦ Michi AI Assistant</h1>
+    <p>
+      Таны хувийн англи хэлний туслах. Асуултаа бичээрэй.
+      Бид хамтдаа англи хэлээ хөгжүүлье!
+    </p>
+  </section>
 
- <div class="ai-layout">
+  <section class="settings">
 
-  <aside class="sidebar">
-
-   <h3>⚙️ Сургалтын тохиргоо</h3>
-
-   <label for="level">Миний түвшин / My Level</label>
-   <select id="level">
-    <option value="A1">A1 – Beginner</option>
-    <option value="A2">A2 – Elementary</option>
-    <option value="B1" selected>B1 – Intermediate</option>
-    <option value="B2">B2 – Upper Intermediate</option>
-    <option value="C1">C1 – Advanced</option>
-   </select>
-
-   <label for="language">Тайлбарын хэл / Language</label>
-   <select id="language">
-    <option value="mn">Монгол хэлээр</option>
-    <option value="en">English</option>
-    <option value="both">Монгол + English</option>
-   </select>
-
-   <label>Сэдэв сонгох / Topics</label>
-
-   <button class="topic-btn" data-prompt="Please teach me English grammar with examples.">
-    📘 Grammar
-   </button>
-
-   <button class="topic-btn" data-prompt="Teach me 10 useful English vocabulary words for my level with Mongolian translations and example sentences.">
-    📚 Vocabulary
-   </button>
-
-   <button class="topic-btn" data-prompt="Help me improve my English writing. Give me a writing task and correct my mistakes.">
-    ✍️ Writing
-   </button>
-
-   <button class="topic-btn" data-prompt="Let's practice English speaking. Ask me questions one by one.">
-    🗣️ Speaking
-   </button>
-
-   <button class="topic-btn" data-prompt="Give me IELTS practice questions suitable for my level.">
-    🎓 IELTS Practice
-   </button>
-
-   <button class="topic-btn" data-prompt="Create 10 English exercises for my level and check my answers.">
-    📝 Exercises
-   </button>
-
-  </aside>
-
-  <section class="chat">
-
-   <div class="chat-header">
-    <div class="ai-avatar">🤖</div>
-    <div>
-     <strong>Michi AI Tutor</strong>
-     <small><span class="online"></span> English Learning Assistant</small>
-    </div>
-   </div>
-
-   <div class="chat-messages" id="chatMessages">
-
-    <div class="message-row bot">
-     <div>
-      <div class="bubble">
-Сайн байна уу! 👋
-
-Би Michi AI, таны англи хэлний туслах.
-
-Би танд:
-• Grammar – Дүрэм тайлбарлах
-• Vocabulary – Шинэ үг заах
-• Writing – Бичгийн алдаа засах
-• Speaking – Ярианы дадлага хийх
-• IELTS – Шалгалтын бэлтгэл хийхэд тусална.
-
-Та юу сурахыг хүсэж байна вэ?
-      </div>
-      <div class="time">Michi AI</div>
-     </div>
+    <div class="setting">
+      <label for="level">English level / Түвшин</label>
+      <select id="level">
+        <option value="A1">A1 - Beginner</option>
+        <option value="A2">A2 - Elementary</option>
+        <option value="B1">B1 - Intermediate</option>
+        <option value="B2">B2 - Upper Intermediate</option>
+        <option value="C1">C1 - Advanced</option>
+      </select>
     </div>
 
-   </div>
+    <div class="setting">
+      <label for="language">Explanation language</label>
+      <select id="language">
+        <option value="both">Монгол + English</option>
+        <option value="mn">Монгол хэлээр</option>
+        <option value="en">English</option>
+      </select>
+    </div>
 
-   <div class="suggestions">
-    <button class="suggestion" data-prompt="Explain Present Simple in Mongolian.">
-     Present Simple тайлбарла
-    </button>
-    <button class="suggestion" data-prompt="Give me 5 B1 vocabulary words.">
-     B1 шинэ үг
-    </button>
-    <button class="suggestion" data-prompt="Give me a short English speaking question.">
-     Speaking practice
-    </button>
-   </div>
-
-   <div class="input-area">
-    <textarea
-     id="userInput"
-     placeholder="Асуултаа энд бичнэ үү..."
-     rows="1"
-    ></textarea>
-
-    <button class="send-btn" id="sendBtn" title="Send">
-     ➤
-    </button>
-   </div>
-
-   <button class="clear-btn" id="clearBtn">
-    ↻ Шинэ харилцан яриа эхлүүлэх
-   </button>
-
-   <div class="disclaimer">
-    AI-ийн хариултад алдаа байж болно. Чухал мэдээллийг багштайгаа нягтлаарай.
-   </div>
+    <div class="setting">
+      <label for="topic">Learning topic</label>
+      <select id="topic">
+        <option value="General English">General English</option>
+        <option value="Grammar">Grammar</option>
+        <option value="Vocabulary">Vocabulary</option>
+        <option value="Writing">Writing</option>
+        <option value="Speaking">Speaking</option>
+        <option value="IELTS">IELTS</option>
+        <option value="Exercises">Exercises</option>
+      </select>
+    </div>
 
   </section>
 
- </div>
-</div>
+  <section class="chat">
 
-<script>
-const messages = document.getElementById("chatMessages");
+    <div class="chat-header">
+      <div>
+        <strong>✦ Michi AI</strong>
+        <div class="status">● AI Assistant</div>
+      </div>
+      <button class="clear-btn" id="clearBtn">Clear chat</button>
+    </div>
+
+    <div class="messages" id="messages">
+      <div class="message bot">Сайн байна уу! Би Michi AI байна. 😊
+
+Би чамд англи хэлний дүрэм, үгийн сан, бичих, ярих чадвараа хөгжүүлэхэд тусална.
+
+What would you like to learn today?</div>
+    </div>
+
+    <div class="typing" id="typing">
+      Michi AI хариултаа бэлдэж байна...
+    </div>
+
+    <div class="topic-area">
+      <button class="topic active" data-topic="Grammar">Grammar</button>
+      <button class="topic" data-topic="Vocabulary">Vocabulary</button>
+      <button class="topic" data-topic="Writing">Writing</button>
+      <button class="topic" data-topic="Speaking">Speaking</button>
+      <button class="topic" data-topic="IELTS">IELTS</button>
+      <button class="topic" data-topic="Exercises">Exercises</button>
+    </div>
+
+    <div class="input-area">
+      <textarea
+        id="userInput"
+        placeholder="Ask Michi AI anything..."
+        rows="2"
+      ></textarea>
+      <button class="send-btn" id="sendBtn">Send ➤</button>
+    </div>
+
+  </section>
+
+  <div class="footer">
+    Englishwithmichi © 2026 | Learn English with Michi 💙
+  </div>
+
+</main>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const messages = document.getElementById("messages");
 const input = document.getElementById("userInput");
 const sendBtn = document.getElementById("sendBtn");
-const levelSelect = document.getElementById("level");
-const languageSelect = document.getElementById("language");
+const typing = document.getElementById("typing");
+const level = document.getElementById("level");
+const language = document.getElementById("language");
+const topic = document.getElementById("topic");
+const clearBtn = document.getElementById("clearBtn");
 
 let history = [];
+let isSending = false;
 
-function escapeHTML(text){
- return String(text).replace(/[&<>"']/g, char => ({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- })[char]);
+function addMessage(content, type) {
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = content;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
 }
 
-function addMessage(text,type){
- const row = document.createElement("div");
- row.className = "message-row " + type;
+async function sendMessage() {
+  const message = input.value.trim();
 
- const wrapper = document.createElement("div");
- const bubble = document.createElement("div");
- bubble.className = "bubble";
+  if (!message || isSending) return;
 
- if(type === "user"){
-  bubble.textContent = text;
- }else{
-  bubble.innerHTML = escapeHTML(text);
- }
+  isSending = true;
+  sendBtn.disabled = true;
 
- wrapper.appendChild(bubble);
+  addMessage(message, "user");
+  input.value = "";
 
- const time = document.createElement("div");
- time.className = "time";
- time.textContent = type === "user" ? "You" : "Michi AI";
+  typing.style.display = "block";
+  messages.scrollTop = messages.scrollHeight;
 
- wrapper.appendChild(time);
- row.appendChild(wrapper);
- messages.appendChild(row);
+  try {
+    const { data, error } = await supabase.functions.invoke(
+      "michi-ai",
+      {
+        body: {
+          message: message,
+          level: level.value,
+          language: language.value,
+          topic: topic.value,
+          history: history.slice(-10)
+        }
+      }
+    );
 
- messages.scrollTop = messages.scrollHeight;
+    if (error) {
+      let detail = error.message;
+
+      try {
+        const result = await error.context.json();
+        detail = result.error || detail;
+      } catch (_) {}
+
+      throw new Error(detail);
+    }
+
+    if (!data || !data.reply) {
+      throw new Error(data?.error || "AI хариу ирсэнгүй.");
+    }
+
+    addMessage(data.reply, "bot");
+
+    history.push(
+      { role: "user", content: message },
+      { role: "assistant", content: data.reply }
+    );
+
+    history = history.slice(-10);
+
+  } catch (err) {
+    console.error("Michi AI error:", err);
+
+    addMessage(
+      "Уучлаарай, одоогоор хариу авахад алдаа гарлаа.\n\n" +
+      (err.message || "Интернет холболтоо шалгаад дахин оролдоорой."),
+      "bot"
+    );
+
+  } finally {
+    typing.style.display = "none";
+    isSending = false;
+    sendBtn.disabled = false;
+    input.focus();
+  }
 }
 
-function showTyping(){
- const typing = document.createElement("div");
- typing.id = "typing";
- typing.className = "typing";
- typing.textContent = "Michi AI хариулж байна...";
- messages.appendChild(typing);
- messages.scrollTop = messages.scrollHeight;
-}
+sendBtn.addEventListener("click", sendMessage);
 
-function removeTyping(){
- const typing = document.getElementById("typing");
- if(typing) typing.remove();
-}
-
-function demoResponse(question,level,language){
-
- const q = question.toLowerCase();
-
- if(q.includes("present simple")){
-  return language==="en"
-   ? "Present Simple describes habits and facts.\n\nStructure: Subject + base verb.\n\nExample: I study English every day."
-   : "📘 PRESENT SIMPLE\n\nPresent Simple нь өдөр тутмын дадал зуршил болон үнэн баримтыг илэрхийлдэг.\n\nБүтэц:\nI/You/We/They + V1\nHe/She/It + V-s/es\n\nЖишээ:\nI study English every day. – Би өдөр бүр англи хэл сурдаг.\n\nShe works at a school. – Тэр сургуульд ажилладаг.";
- }
-
- if(q.includes("vocabulary") || q.includes("үг")){
-  return "📚 Таны түвшин: "+level+"\n\n1. Improve – Сайжруулах\nExample: I want to improve my English.\n\n2. Achieve – Амжилтад хүрэх\nExample: I want to achieve my goals.\n\n3. Confident – Өөртөө итгэлтэй\nExample: She is confident.\n\n4. Develop – Хөгжүүлэх\nExample: I develop my skills.\n\n5. Opportunity – Боломж\nExample: This is a great opportunity.\n\nЭдгээр үгээр өөрөө өгүүлбэр зохиогоод үзээрэй!";
- }
-
- if(q.includes("writing") || q.includes("essay")){
-  return "✍️ WRITING PRACTICE\n\nTopic: The importance of learning English.\n\nWrite 80–100 words about this topic.\n\nБичсэн зүйлээ энд явуулаарай. Одоогоор энэ демо хувилбар таны эсээг автоматаар шалгахгүй.";
- }
-
- if(q.includes("speaking") || q.includes("speak")){
-  return "🗣️ SPEAKING PRACTICE\n\nQuestion 1:\nWhat do you usually do in your free time?\n\nАнгли хэлээр 3–5 өгүүлбэрээр хариулаарай.";
- }
-
- if(q.includes("ielts")){
-  return "🎓 IELTS PRACTICE\n\nSpeaking Part 1:\nDo you work or are you a student?\n\nWhy did you choose your field of study?\n\nWhat do you enjoy most about learning English?\n\nХариултаа бичиж дадлага хийгээрэй.";
- }
-
- if(q.includes("grammar") || q.includes("дүрэм")){
-  return "📘 GRAMMAR PRACTICE\n\nАнгли хэлний дүрмийн сэдвээ сонгоорой:\n\n1. To be\n2. Present Simple\n3. Present Continuous\n4. Past Simple\n5. Present Perfect\n6. Articles\n7. Prepositions\n\nАль сэдвийг тайлбарлуулах вэ?";
- }
-
- return "Сайн асуулт байна! 😊\n\nТаны сонгосон түвшин: "+level+"\n\nОдоогоор энэ нь демо чат тул зөвхөн жишээ хариултууд харуулж байна. Жинхэнэ AI холболтыг идэвхжүүлсний дараа таны асуултад бодит AI хариулт өгдөг болно.\n\nТа Grammar, Vocabulary, Writing, Speaking эсвэл IELTS сэдвээр дадлага хийж болно.";
-}
-
-async function sendMessage(text){
-
- const question = (text || input.value).trim();
-
- if(!question) return;
-
- addMessage(question,"user");
- history.push({role:"user",content:question});
-
- input.value = "";
- sendBtn.disabled = true;
- showTyping();
-
- const level = levelSelect.value;
- const language = languageSelect.value;
-
- try{
-  const response = demoResponse(question,level,language);
-
-  await new Promise(resolve=>setTimeout(resolve,500));
-
-  removeTyping();
-  addMessage(response,"bot");
-  history.push({role:"assistant",content:response});
-
- }catch(error){
-  removeTyping();
-  addMessage("Уучлаарай, алдаа гарлаа. Дахин оролдоно уу.","bot");
- }finally{
-  sendBtn.disabled = false;
-  input.focus();
- }
-}
-
-sendBtn.addEventListener("click",()=>sendMessage());
-
-input.addEventListener("keydown",event=>{
- if(event.key==="Enter" && !event.shiftKey){
-  event.preventDefault();
-  sendMessage();
- }
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
 });
 
-document.querySelectorAll("[data-prompt]").forEach(button=>{
- button.addEventListener("click",()=>{
-  sendMessage(button.dataset.prompt);
- });
+document.querySelectorAll(".topic").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".topic").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    topic.value = button.dataset.topic;
+  });
 });
 
-document.getElementById("clearBtn").addEventListener("click",()=>{
- messages.innerHTML = "";
- history = [];
+clearBtn.addEventListener("click", () => {
+  history = [];
+  messages.innerHTML = "";
 
- addMessage(
-  "Сайн байна уу! 👋 Би Michi AI. Өнөөдөр юу сурах вэ?",
-  "bot"
- );
+  addMessage(
+    "Сайн байна уу! Би Michi AI байна. 😊\n\nШинэ яриагаа эхлүүлцгээе!",
+    "bot"
+  );
 });
-
 </script>
 
 </body>
